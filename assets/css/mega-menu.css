@@ -558,3 +558,38 @@
   .imm-v-team small { display: flex; align-items: center; gap: 6px; color: #dbe6ff; font-size: 11px; font-weight: 700; }
   .imm-v-team small svg { width: 14px !important; height: 14px !important; fill: #f87171 !important; stroke: none !important; animation: imm-f-hub 1.6s ease infinite; }
 }
+
+/* ---------- Keep the menu short ---------- */
+@media (min-width: 1240px) {
+  /* Connector columns: two compact tiles per row, name only */
+  .imm-shell .imm-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
+  .imm-shell .imm-col-h { grid-column: 1 / -1; }
+  .imm-shell .imm-col .imm-link { gap: 10px; padding: 8px 10px 8px 8px; border-radius: 12px; }
+  .imm-shell .imm-col .imm-link .imm-ic { width: 34px; height: 34px; border-radius: 10px; }
+  .imm-shell .imm-col .imm-link .imm-ic img { width: 21px; height: 21px; }
+  .imm-shell .imm-col .imm-link .imm-tx small, .imm-shell .imm-col .imm-link .imm-go { display: none; }
+  .imm-shell .imm-col .imm-link .imm-tx b { font-size: 13.5px; line-height: 1.25; }
+
+  /* Rows a little tighter */
+  .imm-shell .imm-row { padding: 10px 32px 10px 10px; gap: 12px; }
+  .imm-shell .imm-row .imm-ic { width: 42px; height: 42px; border-radius: 12px; }
+  .imm-shell .imm-row .imm-ic img { width: 26px; height: 26px; }
+  .imm-shell .imm-row .imm-ic.is-line svg { width: 20px; height: 20px; }
+  .imm-shell .imm-list { gap: 8px 10px; }
+  .imm-shell .imm-panel.is-long .imm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* Banner and features a little tighter */
+  .imm-shell .imm-solo { padding: 14px 16px; row-gap: 10px; }
+  .imm-shell .imm-solo .imm-ic { width: 52px; height: 52px; border-radius: 15px; }
+  .imm-shell .imm-solo .imm-ic img { width: 30px; height: 30px; }
+  .imm-shell .imm-solo-tx b { font-size: 17px; }
+  .imm-shell .imm-solo-tx em { margin-top: 8px; padding: 6px 12px; }
+  .imm-stats > span { padding: 7px 6px; }
+  .imm-shell .imm-feats { gap: 8px; margin-top: 10px; }
+  .imm-shell .imm-feat { padding: 11px 12px; }
+  .imm-shell .imm-feat .imm-ic { width: 40px; height: 40px; }
+}
+@media (min-width: 1240px) {
+  /* The whole banner is the link and the spotlight has its own button, so drop the extra pill */
+  .imm-shell .imm-solo-tx em { display: none; }
+}

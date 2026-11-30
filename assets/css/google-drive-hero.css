@@ -314,3 +314,7 @@
 @media (max-width: 760px) {
   .idw-body { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Breathing room between the stepper labels and the app window */
+.idw { padding-top: 88px; }
+@media (max-width: 760px) { .idw { padding-top: 78px; } }

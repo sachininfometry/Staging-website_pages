@@ -106,7 +106,7 @@ function infometry_ct_megamenu_icon( $url, $title ) {
 		'ddl-automation'               => 'ic:code',
 		'databricks'                   => 'img:databricks-mark.png',
 		'snowflake'                    => 'img:snowflake-product-mark.png',
-		'dbt-migration'                => 'ic:code',
+		'dbt-migration'                => 'img:dbt-mark.png',
 		'pc-to-cloud'                  => 'img:informatica-product-mark.png',
 		'goanywhere'                   => 'ic:send',
 		'data-warehouse'               => 'ic:db',
@@ -119,8 +119,8 @@ function infometry_ct_megamenu_icon( $url, $title ) {
 		'enterprise-performance'       => 'ic:target',
 		'data-strategy'                => 'ic:target',
 		'business-intelligence'        => 'img:google-sheets/eco-tableau.svg',
-		'mulesoft'                     => 'ic:nodes',
-		'matillion'                    => 'ic:sync',
+		'mulesoft'                     => 'img:mulesoft-mark.png',
+		'matillion'                    => 'img:matillion-mark.png',
 		'/resources/blog/'             => 'ic:pen',
 		'/category/'                   => 'ic:tag',
 		'case-studies'                 => 'ic:star',
@@ -277,7 +277,7 @@ function infometry_ct_megamenu_row( $item, $class = 'imm-row' ) {
 
 /** A plain link with a small icon (used inside group columns). */
 function infometry_ct_megamenu_link( $item ) {
-	return '<a class="imm-link"' . infometry_ct_megamenu_attrs( $item ) . '>' . infometry_ct_megamenu_icon_html( $item ) . '<span>' . esc_html( $item['title'] ) . '</span></a>';
+	return infometry_ct_megamenu_row( $item, 'imm-link' );
 }
 
 /** Title-case a menu label typed in capitals (PRODUCTS → Products) for headings inside the panel. */
@@ -299,7 +299,17 @@ function infometry_ct_megamenu_spot( $item ) {
 		'snowflake-native-apps'   => array( 'snow', 'is-sky', 'Runs inside Snowflake', array( 'No-code native apps', 'Near real-time sync', 'Data never leaves Snowflake' ), 'Explore native apps' ),
 		'pre-built-analytics'     => array( 'bars', 'is-green', 'Analytics, ready on day one', array( 'Pre-built models and KPIs', 'For IDMC and Matillion', 'Finance, sales, supply chain' ), 'Explore pre-built apps' ),
 		'accelerators'            => array( 'rocket', 'is-orange', 'Migrate faster', array( 'Metadata discovery', 'Automated testing', 'DDL generation' ), 'Explore accelerators' ),
-		'databricks'              => array( 'bars', 'is-orange', 'Lakehouse, done right', array( 'Strategy and implementation', 'Snowflake to Databricks' ), 'Explore Databricks' ),
+		'databricks'              => array( 'lake', 'is-blue', 'Lakehouse, done right', array( 'Unified data governance', 'Unified query engine', 'Big data security' ), 'Explore Databricks' ),
+		'snowflake-solutions'     => array( 'migrate', 'is-blue', 'Snowflake migration & intelligence', array( 'Automated, governed migration', 'Agentic AI use cases', 'Migration accelerators' ), 'Explore Snowflake' ),
+		'dbt-migration'           => array( 'dag', 'is-blue', 'dbt, fast and reliable', array( 'CI/CD and testing', 'Built-in lineage', 'GitOps collaboration' ), 'Explore dbt migration' ),
+		'pc-to-cloud'             => array( 'pc', 'is-blue', 'PowerCenter to IDMC', array( '5x cloud adaptability', '70% increase in ROI', '24×7 application support' ), 'Plan your migration' ),
+		'goanywhere'              => array( 'mft', 'is-blue', 'Secure file transfers', array( 'Encrypted transfers', 'Workflow automation', 'Centralized control' ), 'Explore GoAnywhere' ),
+		'/data-warehouse/'        => array( 'checks', 'is-blue', 'One trusted data platform', array( 'Warehouse and orchestration', 'Quality and enrichment', 'Metadata and MDM' ), 'Explore data management' ),
+		'advanced-analytics'      => array( 'forecast', 'is-blue', 'Predictive intelligence', array( 'Forecasting and ML', 'OEM analytics strategy', 'EPM planning' ), 'Explore analytics' ),
+		'data-strategy'           => array( 'blueprint', 'is-blue', 'Future-ready data strategy', array( 'Agile data strategy', 'Data catalog', 'Platform health checks' ), 'Explore data strategy' ),
+		'business-intelligence'   => array( 'dash', 'is-blue', 'BI people actually use', array( '100+ successful BI projects', 'Self-service BI', '80% greater transparency' ), 'Explore BI' ),
+		'mulesoft'                => array( 'api', 'is-blue', 'API-led connectivity', array( '200+ data integrations', '40% less dev time', 'B2B, EDI and ESB' ), 'Explore MuleSoft' ),
+		'matillion'               => array( 'elt', 'is-blue', 'ELT at cloud speed', array( 'Matillion Data Loader', 'Matillion ETL', 'Single source of truth' ), 'Explore Matillion' ),
 		'/resources/blog/'        => array( 'book', 'is-violet', 'Learn from our data team', array( 'How-tos and deep dives', 'Snowflake, IDMC, Databricks' ), 'Read the blog' ),
 	);
 	$c = null;
@@ -307,6 +317,20 @@ function infometry_ct_megamenu_spot( $item ) {
 		if ( false !== strpos( $path, $needle ) ) {
 			$c = $card;
 			break;
+		}
+	}
+	if ( ! $c ) {
+		// Top-level panels without a link (Industry, Company) are matched by their label.
+		$by_label = array(
+			'industry' => array( 'ind', 'is-blue', 'Built for your industry', array( 'Hi-tech, retail and finance', 'Manufacturing and supply chain', 'Solar, energy and healthcare' ), 'Talk to an expert' ),
+			'company'  => array( 'team', 'is-blue', 'The people behind Infometry', array( 'Customers and partners', 'Life@Infometry and careers', 'Infometry Cares' ), 'Talk to an expert' ),
+		);
+		$key = strtolower( trim( $item['title'] ) );
+		if ( isset( $by_label[ $key ] ) ) {
+			$c = $by_label[ $key ];
+			if ( ! $item['url'] || '#' === $item['url'] ) {
+				$item['url'] = home_url( '/contact-us/' );
+			}
 		}
 	}
 	if ( ! $c ) {
@@ -335,6 +359,49 @@ function infometry_ct_megamenu_spot( $item ) {
 		case 'rocket':
 			$viz = '<div class="imm-v-rocket"><b>Migration progress</b><span><i></i></span><ul><li>Discover</li><li>Convert</li><li>Test</li><li>Go live</li></ul><small class="imm-rk-n"><s>Legacy ETL</s> → Snowflake</small></div>';
 			break;
+		case 'lake':
+			$viz = '<div class="imm-v-lake"><b>' . $im( 'databricks-mark.png' ) . 'Lakehouse</b><p style="--d:0s"><span>Bronze</span><i></i></p><p style="--d:.7s"><span>Silver</span><i></i></p><p style="--d:1.4s"><span>Gold</span><i></i></p></div>';
+			break;
+		case 'migrate':
+			$viz = '<div class="imm-v-flow is-mig"><span class="is-old"><svg aria-hidden="true"><use href="#imm-db"/></svg></span><em><b></b></em><span class="is-hub">' . $im( 'snowflake-product-mark.png' ) . '</span><em><b></b></em><span class="is-ai"><svg aria-hidden="true"><use href="#imm-chip"/></svg></span><small>Legacy → Snowflake → AI</small></div>';
+			break;
+		case 'dag':
+			$viz = '<div class="imm-v-dag"><p><i>src</i><em></em><i>stg</i><em></em><i>int</i><em></em><i>mart</i></p><small>' . $im( 'dbt-mark.png' ) . 'dbt build · tests passed</small></div>';
+			break;
+		case 'pc':
+			$viz = '<div class="imm-v-rocket"><b>PowerCenter → IDMC</b><span><i></i></span><ul><li>Assess</li><li>Plan</li><li>Migrate</li><li>Support</li></ul></div>';
+			break;
+		case 'elt':
+			$viz = '<div class="imm-v-rocket"><b>Matillion ELT pipeline</b><span><i></i></span><ul><li>Extract</li><li>Load</li><li>Transform</li><li>Serve</li></ul></div>';
+			break;
+		case 'mft':
+			$viz = '<div class="imm-v-mft"><span><svg aria-hidden="true"><use href="#imm-db"/></svg><small>Server</small></span><em><b><svg aria-hidden="true"><use href="#imm-file"/></svg></b></em><span><svg aria-hidden="true"><use href="#imm-cloud"/></svg><small>Partner</small></span><p>Encrypted · audited · automated</p></div>';
+			break;
+		case 'checks':
+			$viz = '<ul class="imm-v-checks"><li>Data warehouse</li><li>Orchestration</li><li>Data quality</li><li>Master data</li></ul>';
+			break;
+		case 'forecast':
+			$viz = '<div class="imm-v-fc"><svg viewBox="0 0 200 80" aria-hidden="true"><path class="is-band" d="M120 34 L200 8 L200 40 L120 46 Z"/><path class="is-act" d="M0 66 L30 58 L60 62 L90 44 L120 40"/><path class="is-fc" d="M120 40 L160 26 L200 20"/><circle cx="120" cy="40" r="4"/></svg><small>Actual</small><small class="is-r">Forecast</small></div>';
+			break;
+		case 'blueprint':
+			$viz = '<div class="imm-v-bp"><span>Sources</span><em></em><span class="is-m">Platform</span><em></em><span>Insights</span></div>';
+			break;
+		case 'dash':
+			$viz = '<div class="imm-v-dash"><p><b>KPI</b><i style="--w:72%"></i></p><p><b>KPI</b><i style="--w:54%"></i></p><span class="imm-donut"></span><div class="imm-v-bars is-mini"><i style="--h:40%"></i><i style="--h:70%"></i><i style="--h:55%"></i><i style="--h:90%"></i></div></div>';
+			break;
+		case 'api':
+			$viz = '<div class="imm-v-api"><i class="imm-api-dot"></i><p>Experience APIs</p><p>Process APIs</p><p>System APIs</p></div>';
+			break;
+		case 'ind':
+			$viz = '<div class="imm-v-ind">';
+			foreach ( array( 'chip', 'cart', 'coin', 'box', 'sun', 'heart' ) as $n => $ic ) {
+				$viz .= '<i style="--d:' . ( $n * 0.5 ) . 's"><svg aria-hidden="true"><use href="#imm-' . $ic . '"/></svg></i>';
+			}
+			$viz .= '</div>';
+			break;
+		case 'team':
+			$viz = '<div class="imm-v-team"><p><i></i><i></i><i></i><i></i><b>+</b></p><small><svg aria-hidden="true"><use href="#imm-heart"/></svg>One team, many partners</small></div>';
+			break;
 		case 'book':
 			$viz = '<div class="imm-v-book"><span></span><span></span><span></span></div>';
 			break;
@@ -359,22 +426,75 @@ function infometry_ct_megamenu_spot( $item ) {
 
 /** Feature tiles under a single-item section (e.g. INFOFISCUS Conversa), so the pane is not empty. */
 function infometry_ct_megamenu_solo_feats( $item ) {
-	$path  = infometry_ct_megamenu_path( $item['url'] );
-	$feats = array(
-		'infofiscus-conversa' => array(
-			array( 'chat', 'Ask in natural language', 'Plain-English questions, no SQL.' ),
-			array( 'chart', 'Instant business insights', 'Answers in seconds from governed data.' ),
-			array( 'check', 'Enterprise-grade security', 'Role-based access and audit trails.' ),
-			array( 'target', 'Actionable recommendations', 'Next steps, not just numbers.' ),
+	$path = infometry_ct_megamenu_path( $item['url'] );
+	// needle => [ stats [value, label], features [icon, title, text] ] — taken from each page's own content.
+	$data = array(
+		'infofiscus-conversa'   => array(
+			array( array( 'Seconds', 'to an answer' ), array( 'No SQL', 'plain English' ), array( 'Governed', 'data only' ) ),
+			array( array( 'chat', 'Ask in natural language', 'Plain-English questions, no SQL.' ), array( 'chart', 'Instant business insights', 'Answers in seconds from governed data.' ), array( 'check', 'Enterprise-grade security', 'Role-based access and audit trails.' ), array( 'target', 'Actionable recommendations', 'Next steps, not just numbers.' ) ),
+		),
+		'snowflake-solutions'   => array(
+			array( array( 'End-to-end', 'migration' ), array( 'Agentic AI', 'use cases' ), array( 'Governed', 'models' ) ),
+			array( array( 'rocket', 'Automated migration', 'Accelerators move code and data fast.' ), array( 'check', 'Governance built in', 'Lineage, policies and access from day one.' ), array( 'chip', 'Agentic AI use cases', 'AI agents on governed Snowflake data.' ), array( 'chart', 'Instant insights', 'Governed models for faster decisions.' ) ),
+		),
+		'dbt-migration'         => array(
+			array( array( 'CI/CD', 'and testing' ), array( 'GitOps', 'collaboration' ), array( 'Lower', 'cloud cost' ) ),
+			array( array( 'layers', 'Consolidated workflows', 'One modern transformation layer.' ), array( 'nodes', 'Built-in lineage', 'Governance and documentation included.' ), array( 'check', 'CI/CD and testing', 'Tests run on every change.' ), array( 'coin', 'Cost optimization', 'Cloud-native performance, less spend.' ) ),
+		),
+		'pc-to-cloud'           => array(
+			array( array( '5x', 'cloud adaptability' ), array( '70%', 'increase in ROI' ), array( '24×7', 'support' ) ),
+			array( array( 'search', 'Step 1 · Assess', 'Readiness check of your PowerCenter estate.' ), array( 'calendar', 'Step 2 · Plan', 'Scope, waves and timelines.' ), array( 'rocket', 'Step 3 · Migrate', 'Convert and validate in IDMC.' ), array( 'users', '24×7 application support', 'We stay with you after go-live.' ) ),
+		),
+		'goanywhere'            => array(
+			array( array( 'Secure', 'file transfer' ), array( 'Automated', 'workflows' ), array( 'Central', 'control' ) ),
+			array( array( 'check', 'Enhanced security', 'Encryption and full audit trails.' ), array( 'sync', 'Workflow automation', 'Schedule and trigger transfers.' ), array( 'layers', 'Centralized control', 'One console for every transfer.' ), array( 'cloud', 'Flexible deployment', 'On-premises, cloud or hybrid.' ) ),
+		),
+		'data-strategy'         => array(
+			array( array( 'Agile', 'data strategy' ), array( 'Catalog', 'and governance' ), array( 'Health', 'checks' ) ),
+			array( array( 'target', 'Agile data strategy', 'A roadmap tied to business goals.' ), array( 'db', 'Data warehouse development', 'Modern platforms, built right.' ), array( 'search', 'Data catalog', 'Find and trust every dataset.' ), array( 'check', 'Platform health checks', 'Spot risks before they cost you.' ) ),
+		),
+		'mulesoft'              => array(
+			array( array( '200+', 'integrations' ), array( '40%', 'less dev time' ), array( '100%', 'project success' ) ),
+			array( array( 'nodes', 'API strategy', 'Consulting for API-led design.' ), array( 'code', 'Implementation and development', 'Build and ship integrations fast.' ), array( 'layers', 'MuleSoft architecture', 'Reusable, scalable API layers.' ), array( 'send', 'B2B, EDI and ESB', 'Partner and legacy integration.' ) ),
+		),
+		'matillion'             => array(
+			array( array( '82%', 'ease of integration' ), array( '88%', 'product capability' ), array( 'Faster', 'time to value' ) ),
+			array( array( 'sync', 'Data integration', 'Load every source into the cloud.' ), array( 'code', 'Data transformation', 'ELT inside your cloud warehouse.' ), array( 'db', 'Matillion Data Loader', 'No-code loading at scale.' ), array( 'target', 'Data strategy', 'One single source of truth.' ) ),
 		),
 	);
-	foreach ( $feats as $needle => $list ) {
+	foreach ( $data as $needle => $d ) {
+		if ( false === strpos( $path, $needle ) ) {
+			continue;
+		}
+		$html = '<div class="imm-feats">';
+		foreach ( $d[1] as $i => $f ) {
+			$html .= '<div class="imm-feat" style="--i:' . (int) $i . '"><span class="imm-ic is-line"><svg aria-hidden="true"><use href="#imm-' . esc_attr( $f[0] ) . '"/></svg></span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></div>';
+		}
+		return $html . '</div>';
+	}
+	return '';
+}
+
+/** Stats shown inside the solo banner (same data source as the features). */
+function infometry_ct_megamenu_solo_stats( $item ) {
+	$path  = infometry_ct_megamenu_path( $item['url'] );
+	$stats = array(
+		'infofiscus-conversa' => array( array( 'Seconds', 'to an answer' ), array( 'No SQL', 'plain English' ), array( 'Governed', 'data only' ) ),
+		'snowflake-solutions' => array( array( 'End-to-end', 'migration' ), array( 'Agentic AI', 'use cases' ), array( 'Governed', 'models' ) ),
+		'dbt-migration'       => array( array( 'CI/CD', 'and testing' ), array( 'GitOps', 'collaboration' ), array( 'Lower', 'cloud cost' ) ),
+		'pc-to-cloud'         => array( array( '5x', 'cloud adaptability' ), array( '70%', 'increase in ROI' ), array( '24×7', 'support' ) ),
+		'goanywhere'          => array( array( 'Secure', 'file transfer' ), array( 'Automated', 'workflows' ), array( 'Central', 'control' ) ),
+		'data-strategy'       => array( array( 'Agile', 'data strategy' ), array( 'Catalog', 'and governance' ), array( 'Health', 'checks' ) ),
+		'mulesoft'            => array( array( '200+', 'integrations' ), array( '40%', 'less dev time' ), array( '100%', 'project success' ) ),
+		'matillion'           => array( array( '82%', 'ease of integration' ), array( '88%', 'product capability' ), array( 'Faster', 'time to value' ) ),
+	);
+	foreach ( $stats as $needle => $list ) {
 		if ( false !== strpos( $path, $needle ) ) {
-			$html = '<div class="imm-feats">';
-			foreach ( $list as $f ) {
-				$html .= '<div class="imm-feat"><span class="imm-ic is-line"><svg aria-hidden="true"><use href="#imm-' . esc_attr( $f[0] ) . '"/></svg></span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></div>';
+			$html = '<span class="imm-stats">';
+			foreach ( $list as $st ) {
+				$html .= '<span><b>' . esc_html( $st[0] ) . '</b><small>' . esc_html( $st[1] ) . '</small></span>';
 			}
-			return $html . '</div>';
+			return $html . '</span>';
 		}
 	}
 	return '';
@@ -447,7 +567,8 @@ function infometry_ct_megamenu_panel( $top ) {
 							<?php if ( ! $kid['children'] ) : ?>
 								<a class="imm-solo"<?php echo infometry_ct_megamenu_attrs( $kid ); // phpcs:ignore ?>>
 									<?php echo infometry_ct_megamenu_icon_html( $kid ); // phpcs:ignore ?>
-									<span><b><?php echo esc_html( infometry_ct_megamenu_label( $kid['title'] ) ); ?></b><em>Explore <?php echo esc_html( infometry_ct_megamenu_label( $kid['title'] ) ); ?> <svg aria-hidden="true"><use href="#imm-arrow"/></svg></em></span>
+									<span class="imm-solo-tx"><b><?php echo esc_html( infometry_ct_megamenu_label( $kid['title'] ) ); ?></b><small><?php echo esc_html( infometry_ct_megamenu_desc( $kid ) ); ?></small><em>Explore <?php echo esc_html( infometry_ct_megamenu_label( $kid['title'] ) ); ?> <svg aria-hidden="true"><use href="#imm-arrow"/></svg></em></span>
+									<?php echo infometry_ct_megamenu_solo_stats( $kid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</a>
 								<?php echo infometry_ct_megamenu_solo_feats( $kid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 							<?php endif; ?>

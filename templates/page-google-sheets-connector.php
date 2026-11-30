@@ -640,7 +640,7 @@ require_once INFOMETRY_CT_PATH . 'templates/partials/connector-kit.php';
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Licensing</span>
-				<h2 id="igs-license-title">Try it free, then go to production</h2>
+				<h2 id="igs-license-title">Start with a 30-day free trial, then go to production</h2>
 				<p>Flexible, enterprise-ready licensing for your business needs.</p>
 			</div>
 			<div class="igs-license-grid">

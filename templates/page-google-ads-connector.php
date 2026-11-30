@@ -289,7 +289,6 @@ $gac_step_icon = function ( $key ) use ( $ads_icon, $idmc_icon ) {
 				<span class="igs-kicker">Connector features</span>
 				<h2 id="gac-features-title">Google Ads Connector Features</h2>
 			</div>
-			<figure class="gac-feat-logo" data-igs-reveal><img src="<?php echo esc_url( home_url( '/wp-content/uploads/elementor/thumbs/Google-Ads-connecoter-rruxo8l12jpgs2vt6qatc4sfmuc3coc9pzipadwzms.png' ) ); ?>" alt="Informatica Google Ads Connector logo" loading="lazy" decoding="async"></figure>
 			<div class="gdc-feat-grid gac-feat-grid">
 				<?php foreach ( $gac_feature_groups as $group ) : ?>
 					<article class="gdc-feat <?php echo esc_attr( $group[1] ); ?>" data-igs-reveal>

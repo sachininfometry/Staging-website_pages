@@ -174,6 +174,23 @@ body.infometry-google-ads-page #Content { padding: 0 !important; }
   .gac-t-env p { margin-top: 8px !important; }
   .gac-spend { height: 160px; gap: 6px; }
 }
+/* Hero: keep the dashboard about as tall as the copy beside it (desktop) */
+@media (min-width: 1101px) {
+  .gac-hero .gdc-hero-grid { align-items: start; }
+  .gac-stage { padding: 18px 0 112px; }
+  .gac-queue { position: absolute; right: 0; bottom: 0; width: min(500px, 82%); margin: 0; padding: 12px; }
+  .gac-queue header { margin-bottom: 8px; }
+  .gac-queue ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .gac-queue li { gap: 8px; padding: 7px 8px; }
+  .gac-queue .gdc-job-ic { width: 26px; height: 26px; border-radius: 8px; font-size: 13px; }
+  .gac-queue .gdc-job-text b { font-size: 11.5px; }
+  .gac-queue .gdc-job-text b span { display: none; }
+  .gac-queue .gdc-job-text small { font-size: 10.5px; }
+  .gac-queue .gdc-job-state { width: 18px; height: 18px; }
+  .gac-tr { padding: 7px 10px; }
+  .gac-win-kpis div { padding: 10px 14px; }
+  .gac-stage .gdc-chip.is-auth { top: -18px; right: 2%; }
+}
 @media (prefers-reduced-motion: reduce) {
   .gac-page *, .gac-page *::before, .gac-page *::after { animation: none !important; transition: none !important; }
 }

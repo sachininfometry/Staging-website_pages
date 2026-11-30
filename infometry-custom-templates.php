@@ -1578,6 +1578,19 @@ function infometry_ct_enqueue_assets() {
 		}
 	}
 
+	// The Google Drive page hero plays the IDMC workflow in Google Drive's look (its own CSS and JS, Drive page only).
+	if ( $use_google_drive ) {
+		foreach ( array( 'css' => 'assets/css/google-drive-hero.css', 'js' => 'assets/js/google-drive-hero.js' ) as $kind => $rel ) {
+			$path = INFOMETRY_CT_PATH . $rel;
+			$ver  = is_readable( $path ) ? (string) filemtime( $path ) : INFOMETRY_CT_VERSION;
+			if ( 'css' === $kind ) {
+				wp_enqueue_style( 'infometry-google-drive-hero', INFOMETRY_CT_URL . $rel, array( 'infometry-google-sheets-connector' ), $ver );
+			} else {
+				wp_enqueue_script( 'infometry-google-drive-hero', INFOMETRY_CT_URL . $rel, array(), $ver, true );
+			}
+		}
+	}
+
 	// The Drive page adds its own layout and animations on top of the shared connector base; the Ads page reuses them.
 	if ( $use_google_drive || $use_google_ads || $use_product_page ) {
 		$css_path    = INFOMETRY_CT_PATH . 'assets/css/google-drive-connector.css';

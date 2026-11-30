@@ -153,58 +153,112 @@ $gdc_step_icon = function ( $key ) use ( $drive_icon, $idmc_icon ) {
 				</p>
 			</div>
 
-			<div class="gdc-stage" data-gdc-stage aria-label="Animated example: files in a Google shared drive are uploaded, downloaded, updated and read for permissions through the Infometry connector in Informatica IDMC">
-				<div class="gdc-window" aria-hidden="true">
-					<div class="gdc-win-top">
-						<span class="gdc-win-logo"><?php infometry_ct_igs_img( $drive_icon, '' ); ?><b>Drive</b></span>
-						<span class="gdc-win-search"><svg><use href="#gdc-search"/></svg>Search in Drive</span>
-						<span class="gdc-win-avatar">EC</span>
-					</div>
-					<div class="gdc-win-body">
-						<ul class="gdc-win-side">
-							<li><svg><use href="#igs-folder"/></svg>My Drive</li>
-							<li class="is-on"><svg><use href="#gdc-users"/></svg>Shared drives</li>
-							<li><svg><use href="#gdc-users"/></svg>Shared with me</li>
-							<li><svg><use href="#gdc-clock"/></svg>Recent</li>
-							<li><svg><use href="#gdc-star"/></svg>Starred</li>
+			<?php
+			// Hero: the IDMC mapping workflow — Source → New Connection → Google Drive, Target → Snowflake, Run.
+			// Styled like Google Drive; animated by assets/js/google-drive-hero.js. Without it the finished mapping shows.
+			$idw_cards = array(
+				array( 'drive', 'Google Drive', 'google-connectors/google-drive.png', true ),
+				array( 'sheets', 'Google Sheets', 'google-connectors/google-sheets.png', true ),
+				array( 'ads', 'Google Ads', 'google-connectors/google-ads.png', true ),
+				array( 'bigtable', 'Google BigTable', 'google-connectors/google-bigtable.png', true ),
+				array( 'pubsub', 'Google Pub/Sub', 'google-connectors/google-pubsub.png', true ),
+				array( 'hubspot', 'HubSpot', 'google-sheets/eco-hubspot.png', false ),
+				array( 'snowflake', 'Snowflake', 'google-sheets/eco-snowflake.png', false ),
+				array( 'salesforce', 'Salesforce', 'google-sheets/eco-salesforce.png', false ),
+				array( 'netsuite', 'NetSuite', 'google-sheets/eco-netsuite.png', false ),
+				array( 'oracle', 'Oracle', 'google-sheets/eco-oracle.png', false ),
+				array( 'sap', 'SAP', 'google-sheets/eco-sap.png', false ),
+				array( 'databricks', 'Databricks', 'google-sheets/eco-databricks.png', false ),
+			);
+			?>
+			<div class="idw" data-idw aria-label="Animated example of the workflow in Informatica IDMC Data Integration: create a mapping, open the Source, choose New Connection, pick the Infometry Google Drive connector, set a Snowflake target the same way, then run the mapping">
+				<div class="idw-glow" aria-hidden="true"></div>
+				<ol class="idw-steps" aria-hidden="true">
+					<li class="idw-rail"><i data-idw-rail></i></li>
+					<li data-idw-step="1" class="is-done"><b><svg><use href="#igs-nodes"/></svg></b><span>Mapping</span></li>
+					<li data-idw-step="2" class="is-done"><b><svg><use href="#igs-db"/></svg></b><span>Source</span></li>
+					<li data-idw-step="3" class="is-done"><b><svg><use href="#igs-down"/></svg></b><span>Target</span></li>
+					<li data-idw-step="4" class="is-on"><b><svg><use href="#igs-play"/></svg></b><span>Run</span></li>
+				</ol>
+
+				<div class="idw-app" aria-hidden="true">
+					<header class="idw-top">
+						<span class="idw-dots3"><i></i><i></i><i></i></span>
+						<span class="idw-brand"><?php infometry_ct_igs_img( $idmc_icon, '' ); ?><b>Data Integration</b></span>
+						<span class="idw-map"><svg><use href="#igs-nodes"/></svg>Drive_to_Snowflake</span>
+						<span class="idw-valid" data-idw-valid><i></i><em data-idw-status>Valid</em></span>
+						<span class="idw-btn is-save">Save</span>
+						<span class="idw-btn is-run" data-idw-run><svg><use href="#igs-play"/></svg>Run</span>
+					</header>
+
+					<div class="idw-body">
+						<ul class="idw-palette">
+							<li><svg><use href="#igs-db"/></svg>Source</li>
+							<li><svg><use href="#igs-down"/></svg>Target</li>
+							<li><svg><use href="#igs-shield"/></svg>Policy</li>
+							<li><svg><use href="#igs-layers"/></svg>Aggregator</li>
 						</ul>
-						<div class="gdc-win-main">
-							<p class="gdc-win-path">Shared drives <i>›</i> <b>Finance</b></p>
-							<ul class="gdc-files">
-								<?php foreach ( $gdc_files as $i => $file ) : ?>
-									<li class="is-<?php echo esc_attr( $file[1] ); ?>" data-gdc-file="<?php echo (int) $i; ?>">
-										<span class="gdc-file-thumb"><em><?php echo esc_html( $file[2] ); ?></em></span>
-										<span class="gdc-file-name"><i></i><?php echo esc_html( $file[0] ); ?></span>
-									</li>
+						<div class="idw-canvas">
+							<div class="idw-node is-src is-set" data-idw-node="src">
+								<small><svg><use href="#igs-db"/></svg>Source</small>
+								<span class="idw-node-ic"><i class="idw-empty"><svg><use href="#igs-db"/></svg></i><?php infometry_ct_igs_img( $drive_icon, '' ); ?></span>
+								<b class="idw-node-name">Google Drive</b>
+								<em class="idw-node-obj">Shared drives › Finance</em>
+								<span class="idw-node-meta"><i>Download</i><i>List</i><i>6 files</i></span>
+							</div>
+							<div class="idw-link" data-idw-link>
+								<i class="idw-link-line"></i>
+								<span class="idw-bolt"><svg><use href="#igs-bolt"/></svg></span>
+								<span class="idw-dots"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+							</div>
+							<div class="idw-node is-tgt is-set" data-idw-node="tgt">
+								<small><svg><use href="#igs-down"/></svg>Target</small>
+								<span class="idw-node-ic"><i class="idw-empty"><svg><use href="#igs-down"/></svg></i><?php infometry_ct_igs_img( $img . 'google-sheets/eco-snowflake.png', '' ); ?></span>
+								<b class="idw-node-name">Snowflake</b>
+								<em class="idw-node-obj">FINANCE_FILES</em>
+								<span class="idw-node-meta"><i>Load</i><i>Stage</i><i>6 files</i></span>
+							</div>
+							<span class="idw-rows" data-idw-rows-wrap><b data-idw-rows>6</b> files</span>
+						</div>
+					</div>
+
+					<div class="idw-props">
+						<nav><span data-idw-tab="gen">General</span><span data-idw-tab="conn" class="is-on" data-idw-tabname>Source</span><span>Fields</span><span>Field Mapping</span></nav>
+						<div class="idw-form">
+							<label>Connection<span class="idw-field" data-idw-conn><?php infometry_ct_igs_img( $drive_icon, '' ); ?><b data-idw-conn-name>Google Drive · Infometry</b></span></label>
+							<span class="idw-btn is-new" data-idw-new><svg><use href="#igs-plus"/></svg>New Connection…</span>
+							<label>Object<span class="idw-field is-obj" data-idw-obj>Shared drives › Finance</span></label>
+						</div>
+					</div>
+
+					<div class="idw-modal" data-idw-modal>
+						<div class="idw-dialog">
+							<header><b>New Connection</b><span class="idw-find"><svg><use href="#igs-out"/></svg><em data-idw-find></em></span></header>
+							<p>Connect to: <i class="is-on"></i>Actual data <i></i>Sample data</p>
+							<ul class="idw-cards">
+								<?php foreach ( $idw_cards as $card ) : ?>
+									<li data-idw-card="<?php echo esc_attr( $card[0] ); ?>"><?php infometry_ct_igs_img( $img . $card[2], '' ); ?><b><?php echo esc_html( $card[1] ); ?></b><?php if ( $card[3] ) : ?><small>by Infometry</small><?php endif; ?></li>
 								<?php endforeach; ?>
 							</ul>
+							<footer><span>1 – 28 of 28 connectors</span><span class="idw-btn is-cont" data-idw-cont>Continue Setup</span></footer>
 						</div>
 					</div>
 				</div>
 
-				<div class="gdc-queue">
-					<header>
-						<span><?php infometry_ct_igs_img( $idmc_icon, '' ); ?></span>
-						<div><b>Transfer queue</b><small>Informatica IDMC · Secure Agent</small></div>
-						<em data-gdc-count><?php echo count( $gdc_jobs ); ?> of <?php echo count( $gdc_jobs ); ?> done</em>
-					</header>
-					<ol>
-						<?php foreach ( $gdc_jobs as $job ) : ?>
-							<li class="is-<?php echo esc_attr( $job[1] ); ?>" data-gdc-job="<?php echo (int) $job[0]; ?>">
-								<span class="gdc-job-ic"><svg><use href="#gdc-<?php echo esc_attr( $job[1] ); ?>"/></svg></span>
-								<div class="gdc-job-text">
-									<b><?php echo esc_html( $job[2] ); ?> <span><?php echo esc_html( $gdc_files[ $job[0] ][0] ); ?></span></b>
-									<small>→ <?php echo esc_html( $job[3] ); ?></small>
-									<i class="gdc-job-bar"><i></i></i>
-								</div>
-								<span class="gdc-job-state"><svg><use href="#igs-check"/></svg></span>
-							</li>
-						<?php endforeach; ?>
-					</ol>
-				</div>
+				<span class="idw-cursor" data-idw-cursor aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2.5 19.5 13l-7 1.4-3.6 6.6L4 2.5Z"/></svg><i></i></span>
 
-				<span class="gdc-chip is-auth" aria-hidden="true"><svg><use href="#gdc-lock"/></svg>OAuth 2.0 · Refresh token</span>
-				<span class="gdc-chip is-store" aria-hidden="true"><svg><use href="#igs-shield"/></svg>No data stored</span>
+				<div class="idw-toast" data-idw-toast aria-hidden="true">
+					<span><svg><use href="#igs-check"/></svg></span>
+					<div><b>Mapping task completed</b><small>Google Drive → Snowflake · <em data-idw-toast-rows>6</em> files</small></div>
+				</div>
+				<div class="idw-mini" aria-hidden="true">
+					<header><?php infometry_ct_igs_img( $drive_icon, '' ); ?><b>Shared drives › Finance</b></header>
+					<ul>
+						<?php foreach ( $gdc_files as $mi => $mfile ) : ?>
+							<li class="is-<?php echo esc_attr( $mfile[1] ); ?>" data-idw-mrow><em><?php echo esc_html( $mfile[2] ); ?></em><span><?php echo esc_html( $mfile[0] ); ?></span></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
 			</div>
 		</div>
 	</section>

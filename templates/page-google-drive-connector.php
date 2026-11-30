@@ -147,12 +147,6 @@ $gdc_step_icon = function ( $key ) use ( $drive_icon, $idmc_icon ) {
 					<a class="igs-btn igs-btn-primary gdc-btn-drive" href="#freetrialform">Start 30-Day Free Trial <svg><use href="#igs-arrow"/></svg></a>
 					<a class="igs-btn igs-btn-ghost" href="<?php echo esc_url( $guide_url ); ?>" target="_blank" rel="noopener"><svg><use href="#igs-down"/></svg> Download User Guide</a>
 				</div>
-				<ul class="gdc-hero-drives" aria-label="Works with">
-					<li><svg><use href="#igs-folder"/></svg>My Drive</li>
-					<li><svg><use href="#gdc-users"/></svg>Shared drives</li>
-					<li><svg><use href="#igs-folder"/></svg>Team Drive</li>
-					<li><svg><use href="#gdc-users"/></svg>Shared with me</li>
-				</ul>
 				<p class="gdc-hero-links">
 					<a href="<?php echo esc_url( $marketplace_url ); ?>" target="_blank" rel="noopener"><?php infometry_ct_igs_img( $idmc_icon, '' ); ?>Informatica Marketplace<svg><use href="#igs-out"/></svg></a>
 					<a href="<?php echo esc_url( $g2_url ); ?>" target="_blank" rel="noopener"><svg class="is-star"><use href="#gdc-star"/></svg>G2 Product Review<svg><use href="#igs-out"/></svg></a>

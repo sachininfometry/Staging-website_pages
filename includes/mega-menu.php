@@ -321,19 +321,19 @@ function infometry_ct_megamenu_spot( $item ) {
 	};
 	switch ( $c[0] ) {
 		case 'chat':
-			$viz = '<div class="imm-v-chat"><p class="is-q">Why is Q3 revenue below plan?</p><p class="is-a"><i></i><i></i><i></i><span>Lower demand in North America and longer sales cycles.</span></p></div>';
+			$viz = '<div class="imm-v-chat"><p class="is-q">Why is Q3 revenue below plan?</p><p class="is-a"><span class="imm-dots"><i></i><i></i><i></i></span><span class="imm-ans">NA demand down 8%, longer deal cycles.<em><i style="--h:70%"></i><i style="--h:52%"></i><i style="--h:38%"></i></em></span></p></div>';
 			break;
 		case 'flow':
-			$viz = '<div class="imm-v-flow"><span>' . $im( 'google-connectors/google-sheets.png' ) . '</span><em></em><span class="is-hub">' . $im( 'informatica-product-mark.png' ) . '</span><em></em><span>' . $im( 'google-sheets/eco-snowflake.png' ) . '</span></div>';
+			$viz = '<div class="imm-v-flow"><span class="is-src">' . $im( 'google-connectors/google-drive.png' ) . $im( 'google-connectors/google-sheets.png' ) . $im( 'google-connectors/google-ads.png' ) . '</span><em><b></b></em><span class="is-hub">' . $im( 'informatica-product-mark.png' ) . '</span><em><b></b></em><span>' . $im( 'google-sheets/eco-snowflake.png' ) . '</span><small>Source → IDMC → Target</small></div>';
 			break;
 		case 'snow':
 			$viz = '<div class="imm-v-snow"><span class="imm-v-core">' . $im( 'snowflake-product-mark.png' ) . '</span><i style="--a:0deg">' . $im( 'google-sheets/eco-netsuite.png' ) . '</i><i style="--a:120deg">' . $im( 'google-sheets/eco-salesforce.png' ) . '</i><i style="--a:240deg">' . $im( 'google-sheets/eco-workday.png' ) . '</i></div>';
 			break;
 		case 'bars':
-			$viz = '<div class="imm-v-bars"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:90%"></i></div>';
+			$viz = '<div class="imm-v-bars"><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:44%"></i><i style="--h:72%"></i><i style="--h:64%"></i><i style="--h:90%"></i><b class="imm-kpi">+18% QoQ</b></div>';
 			break;
 		case 'rocket':
-			$viz = '<div class="imm-v-rocket"><b>Migration progress</b><span><i></i></span><ul><li>Discover</li><li>Convert</li><li>Test</li><li>Go live</li></ul></div>';
+			$viz = '<div class="imm-v-rocket"><b>Migration progress</b><span><i></i></span><ul><li>Discover</li><li>Convert</li><li>Test</li><li>Go live</li></ul><small class="imm-rk-n"><s>Legacy ETL</s> → Snowflake</small></div>';
 			break;
 		case 'book':
 			$viz = '<div class="imm-v-book"><span></span><span></span><span></span></div>';

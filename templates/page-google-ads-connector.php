@@ -496,11 +496,11 @@ $gac_step_icon = function ( $key ) use ( $ads_icon, $idmc_icon ) {
 			</div>
 			<div class="igs-related-grid">
 				<a class="igs-related-card" href="<?php echo esc_url( $drive_url ); ?>" data-igs-reveal>
-					<span><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2020/12/global-connectors-icon-1.png' ) ); ?>" alt="Icon used to reperesent Connectors" loading="lazy" decoding="async"></span>
+					<span><img src="<?php echo esc_url( $img . 'google-connectors/google-drive.png' ); ?>" alt="Google Drive logo" loading="lazy" decoding="async"></span>
 					<div><h3>Google Drive Connector</h3><p>Google Drive Connector can be used to provide connectivity to Google Drive to and from a variety of external sources.</p><em>Read more <svg><use href="#igs-arrow"/></svg></em></div>
 				</a>
 				<a class="igs-related-card" href="<?php echo esc_url( $sheets_url ); ?>" data-igs-reveal>
-					<span><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2020/12/analytics-solutions-icon.png' ) ); ?>" alt="Analytics icon reperesenting Google Connectors" loading="lazy" decoding="async"></span>
+					<span><img src="<?php echo esc_url( $img . 'google-connectors/google-sheets.png' ); ?>" alt="Google Sheets logo" loading="lazy" decoding="async"></span>
 					<div><h3>Google Sheets Connector</h3><p>Google Sheet Connector, built with Informatica’s native interface, supports all API operations, including read, write, update, delete, range, and search.</p><em>Read more <svg><use href="#igs-arrow"/></svg></em></div>
 				</a>
 			</div>

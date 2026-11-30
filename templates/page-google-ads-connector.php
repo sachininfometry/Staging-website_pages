@@ -339,7 +339,6 @@ $gac_step_icon = function ( $key ) use ( $ads_icon, $idmc_icon ) {
 						</li>
 					<?php endforeach; ?>
 				</ol>
-				<figure class="gac-how-img" data-igs-reveal><img src="<?php echo esc_url( home_url( '/wp-content/uploads/2022/03/Infometry-Google-Ads-Connector.png' ) ); ?>" alt="Google Ads and Informatica integration concept showing keywords like budget, campaign, demographics, and analytics." loading="lazy" decoding="async"></figure>
 				</div>
 
 				<div class="gdc-hub" aria-hidden="true" data-igs-reveal>

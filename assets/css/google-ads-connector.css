@@ -93,9 +93,6 @@ body.infometry-google-ads-page #Content { padding: 0 !important; }
 
 .gac-feat-logo { max-width: 420px; margin: -16px auto 30px; }
 .gac-feat-logo img { width: 100%; border-radius: 18px; }
-.gac-how-img { max-width: 420px; margin: 26px 0 0 64px; padding: 14px; border-radius: 20px; background: rgba(255, 255, 255, .95); }
-.gac-how-img img { width: 100%; border-radius: 12px; }
-@media (max-width: 640px) { .gac-how-img { margin-left: 0; } }
 
 /* ---------- Six features bento ---------- */
 .gac-benefits { background: linear-gradient(180deg, #fff, #f5f8ff); }

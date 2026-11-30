@@ -310,6 +310,11 @@ function infometry_ct_megamenu_spot( $item ) {
 		'business-intelligence'   => array( 'dash', 'is-blue', 'BI people actually use', array( '100+ successful BI projects', 'Self-service BI', '80% greater transparency' ), 'Explore BI' ),
 		'mulesoft'                => array( 'api', 'is-blue', 'API-led connectivity', array( '200+ data integrations', '40% less dev time', 'B2B, EDI and ESB' ), 'Explore MuleSoft' ),
 		'matillion'               => array( 'elt', 'is-blue', 'ELT at cloud speed', array( 'Matillion Data Loader', 'Matillion ETL', 'Single source of truth' ), 'Explore Matillion' ),
+		'case-studies'            => array( 'case', 'is-blue', 'Real results, real customers', array( 'Financial data platform on Snowflake', 'Cloud integration with MuleSoft', 'Warehouse migration to Snowflake' ), 'Read case studies' ),
+		'whitepapers'             => array( 'paper', 'is-blue', 'Deep-dive guides', array( 'Scalable lakehouse for finance', 'Modern transformation with dbt', 'dbt_utils package guide' ), 'Read whitepapers' ),
+		'gallery'                 => array( 'video', 'is-blue', 'Webinars and product videos', array( 'Apache Iceberg and Delta Lake', 'Snowflake data sharing', 'AI agents on MuleSoft' ), 'Watch now' ),
+		'webinar'                 => array( 'event', 'is-blue', 'Live webinars with our experts', array( 'AI-powered analytics and BI', 'What you will learn, step by step', 'Live Q&A with the team' ), 'Reserve your spot' ),
+		'press-releases'          => array( 'news', 'is-blue', 'Infometry in the news', array( 'Product launches', 'Awards and recognition', 'Company announcements' ), 'Read press releases' ),
 		'/resources/blog/'        => array( 'book', 'is-violet', 'Learn from our data team', array( 'How-tos and deep dives', 'Snowflake, IDMC, Databricks' ), 'Read the blog' ),
 	);
 	$c = null;
@@ -401,6 +406,21 @@ function infometry_ct_megamenu_spot( $item ) {
 			break;
 		case 'team':
 			$viz = '<div class="imm-v-team"><p><i></i><i></i><i></i><i></i><b>+</b></p><small><svg aria-hidden="true"><use href="#imm-heart"/></svg>One team, many partners</small></div>';
+			break;
+		case 'case':
+			$viz = '<div class="imm-v-tick"><b>Customer story</b><div><ul><li>FDP 2.0 on Snowflake</li><li>MuleSoft cloud integration</li><li>Warehouse → Snowflake</li><li>FDP 2.0 on Snowflake</li></ul></div><span class="imm-tick-res"><i></i>Modernized</span></div>';
+			break;
+		case 'paper':
+			$viz = '<div class="imm-v-paper"><span class="is-back"></span><span><em>Whitepaper</em><i style="--w:90%"></i><i style="--w:70%"></i><i style="--w:82%"></i><i style="--w:55%"></i></span></div>';
+			break;
+		case 'video':
+			$viz = '<div class="imm-v-video"><p><i></i><i></i><i></i><i></i><i></i><i></i></p><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></b></div>';
+			break;
+		case 'event':
+			$viz = '<div class="imm-v-event"><span class="imm-cal"><em>Webinar</em><b><svg aria-hidden="true"><use href="#imm-calendar"/></svg></b></span><p><span class="imm-live"><i></i>Live</span><small>AI-powered analytics</small></p></div>';
+			break;
+		case 'news':
+			$viz = '<div class="imm-v-tick is-news"><b><svg aria-hidden="true"><use href="#imm-megaphone"/></svg>Latest news</b><div><ul><li>Launches INFOFISCUS Conversa</li><li>Snowflake Native Apps suite</li><li>Promising Companies in India 2026</li><li>Launches INFOFISCUS Conversa</li></ul></div></div>';
 			break;
 		case 'book':
 			$viz = '<div class="imm-v-book"><span></span><span></span><span></span></div>';

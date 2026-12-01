@@ -195,12 +195,12 @@ $bt_connector = array(
 	'Integrates natively with other databases like MySQL, Oracle, and BigQuery.',
 );
 $bt_features = array(
-	array( 'igs-shield', '100% Informatica Certified native interface.', 'is-a' ),
-	array( 'igs-chart', 'Real-Time Data Analytics powered by direct integration.', 'is-b' ),
-	array( 'igs-layers', 'Supports row-level and column-family operations.', 'is-a' ),
-	array( 'pg-rocket', 'Enables read, insert, and delete operations at scale.', 'is-b' ),
-	array( 'igs-sync', 'Data Synchronization & ETL-ready for enterprise workloads.', 'is-a' ),
-	array( 'igs-db', 'Integrates with enterprise apps and databases including Oracle, MySQL, and BigQuery.', 'is-b' ),
+	array( 'igs-shield', '100% Informatica Certified native interface.', 'is-a', 'Certified native interface', 'cert' ),
+	array( 'igs-chart', 'Real-Time Data Analytics powered by direct integration.', 'is-b', 'Real-time analytics', 'spark' ),
+	array( 'igs-layers', 'Supports row-level and column-family operations.', 'is-a', 'Row & column-family operations', 'grid' ),
+	array( 'pg-rocket', 'Enables read, insert, and delete operations at scale.', 'is-b', 'Read, insert & delete at scale', 'ops' ),
+	array( 'igs-sync', 'Data Synchronization & ETL-ready for enterprise workloads.', 'is-a', 'Sync & ETL-ready', 'sync' ),
+	array( 'igs-db', 'Integrates with enterprise apps and databases including Oracle, MySQL, and BigQuery.', 'is-b', 'Enterprise integrations', 'apps' ),
 );
 ?>
 <main class="igs-page pg-page bt-page" id="igs-main">
@@ -278,7 +278,7 @@ $bt_features = array(
 			<figure class="bt-anatomy" data-igs-reveal aria-label="Anatomy of a Bigtable table: a sorted map of row keys to column families, column qualifiers and cells">
 				<figcaption><span class="x-mono">table</span> customer_events <small>sorted key/value map</small><i>1</i></figcaption>
 				<div class="bt-an-row">
-					<div class="bt-an-key"><small>row key</small><b class="x-mono">user#1042#20261121</b><i>3</i></div>
+					<div class="bt-an-key"><small>row keys · sorted</small><ul class="x-mono"><li>user#0981#20261121</li><li>user#1042#20261120</li><li class="is-hit">user#1042#20261121</li><li>user#2219#20261121</li><li>user#3307#20261121</li><li>user#4410#20261122</li></ul><span class="bt-an-get"><svg><use href="#pg-search"/></svg>lookup by row key</span><i>3</i></div>
 					<div class="bt-an-fams">
 						<div class="bt-an-fam is-a">
 							<header><span>column family</span><b>profile</b></header>
@@ -355,8 +355,27 @@ $bt_features = array(
 			<div class="bt-cells">
 				<?php foreach ( $bt_features as $i => $f ) : ?>
 					<article class="bt-cell <?php echo esc_attr( $f[2] ); ?>" data-igs-reveal>
-						<header><code class="x-mono"><?php echo esc_html( 'is-a' === $f[2] ? 'connector:' : 'analytics:' ); ?><b><?php echo esc_html( sprintf( 'f%02d', $i + 1 ) ); ?></b></code><span><svg><use href="#<?php echo esc_attr( $f[0] ); ?>"/></svg></span></header>
-						<p><?php echo esc_html( $f[1] ); ?></p>
+						<div class="bt-cell-viz is-<?php echo esc_attr( $f[4] ); ?>" aria-hidden="true">
+							<code class="x-mono"><?php echo esc_html( 'is-a' === $f[2] ? 'connector:' : 'analytics:' ); ?><b><?php echo esc_html( sprintf( 'f%02d', $i + 1 ) ); ?></b></code>
+							<?php if ( 'cert' === $f[4] ) : ?>
+								<div class="bt-v-cert"><span><?php $pgi( $idmc ); ?></span><b><svg><use href="#igs-check"/></svg>100% Informatica Certified</b></div>
+							<?php elseif ( 'spark' === $f[4] ) : ?>
+								<div class="bt-v-spark"><svg viewBox="0 0 200 56" preserveAspectRatio="none"><path class="is-area" d="M0 48 L25 40 L50 44 L75 28 L100 32 L125 18 L150 22 L175 8 L200 12 L200 56 L0 56 Z"/><path class="is-line" d="M0 48 L25 40 L50 44 L75 28 L100 32 L125 18 L150 22 L175 8 L200 12"/></svg><span><i></i>live</span></div>
+							<?php elseif ( 'grid' === $f[4] ) : ?>
+								<div class="bt-v-grid"><?php for ( $g = 0; $g < 24; $g++ ) : ?><i></i><?php endfor; ?></div>
+							<?php elseif ( 'ops' === $f[4] ) : ?>
+								<div class="bt-v-ops"><b>READ</b><b>INSERT</b><b>DELETE</b></div>
+							<?php elseif ( 'sync' === $f[4] ) : ?>
+								<div class="bt-v-sync"><span><?php $pgi( $bt ); ?></span><em><i></i><i></i><i></i></em><span><?php $pgi( $idmc ); ?></span><em class="is-back"><i></i><i></i><i></i></em><span class="is-db"><svg><use href="#igs-db"/></svg></span></div>
+							<?php else : ?>
+								<div class="bt-v-apps"><span><?php $pgi( $e . 'oracle.png' ); ?>Oracle</span><span><svg><use href="#igs-db"/></svg>MySQL</span><span><svg><use href="#igs-chart"/></svg>BigQuery</span></div>
+							<?php endif; ?>
+						</div>
+						<div class="bt-cell-body">
+							<span class="bt-cell-ic"><svg><use href="#<?php echo esc_attr( $f[0] ); ?>"/></svg></span>
+							<h3><?php echo esc_html( $f[3] ); ?></h3>
+							<p><?php echo esc_html( $f[1] ); ?></p>
+						</div>
 					</article>
 				<?php endforeach; ?>
 				<article class="bt-cell is-ai" data-igs-reveal>

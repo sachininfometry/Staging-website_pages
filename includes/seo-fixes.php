@@ -160,3 +160,74 @@ function infometry_ct_print_press_release_schema() {
 	);
 	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
+
+/*
+ * Indexing rules.
+ *
+ * Staging (the Cloudways *.cloudwaysapps.com hostname) must never be indexed:
+ * every response gets noindex, nofollow in both the robots meta tag and the
+ * X-Robots-Tag header, whatever Yoast or a page's own setting says. The check
+ * is by hostname, so this code does nothing on www.infometry.net.
+ *
+ * Live: the XML sitemap should list only indexable URLs. Expired job listings
+ * (WP Job Manager marks them noindex) and ElementsKit header/footer templates
+ * are kept out of it, so Search Console never sees a submitted URL marked
+ * noindex.
+ */
+function infometry_ct_is_noindex_host() {
+	return function_exists( 'infometry_ct_is_cloudways_staging_host' ) && infometry_ct_is_cloudways_staging_host();
+}
+
+function infometry_ct_staging_wp_robots( $robots ) {
+	if ( ! infometry_ct_is_noindex_host() ) {
+		return $robots;
+	}
+	return array(
+		'noindex'  => true,
+		'nofollow' => true,
+	);
+}
+add_filter( 'wp_robots', 'infometry_ct_staging_wp_robots', PHP_INT_MAX );
+
+function infometry_ct_staging_yoast_robots( $robots ) {
+	if ( ! infometry_ct_is_noindex_host() ) {
+		return $robots;
+	}
+	return array(
+		'index'  => 'noindex',
+		'follow' => 'nofollow',
+	);
+}
+add_filter( 'wpseo_robots_array', 'infometry_ct_staging_yoast_robots', PHP_INT_MAX );
+
+function infometry_ct_staging_robots_header() {
+	if ( infometry_ct_is_noindex_host() && ! headers_sent() ) {
+		header( 'X-Robots-Tag: noindex, nofollow', true );
+	}
+}
+add_action( 'send_headers', 'infometry_ct_staging_robots_header', PHP_INT_MAX );
+
+function infometry_ct_sitemap_exclude_post_types( $excluded, $post_type ) {
+	if ( 'elementskit_template' === $post_type ) {
+		return true;
+	}
+	return $excluded;
+}
+add_filter( 'wpseo_sitemap_exclude_post_type', 'infometry_ct_sitemap_exclude_post_types', 10, 2 );
+
+function infometry_ct_sitemap_exclude_expired_jobs( $ids ) {
+	if ( ! post_type_exists( 'job_listing' ) ) {
+		return $ids;
+	}
+	$expired = get_posts(
+		array(
+			'post_type'      => 'job_listing',
+			'post_status'    => 'expired',
+			'fields'         => 'ids',
+			'posts_per_page' => -1,
+			'no_found_rows'  => true,
+		)
+	);
+	return array_merge( (array) $ids, array_map( 'intval', $expired ) );
+}
+add_filter( 'wpseo_exclude_from_sitemap_by_post_ids', 'infometry_ct_sitemap_exclude_expired_jobs' );

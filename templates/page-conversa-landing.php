@@ -370,9 +370,11 @@ $icl_icon = static function ( $name ) {
 					<label for="icl-phone">Contact number <span>(optional)</span></label>
 					<input id="icl-phone" type="tel" name="icl_phone" placeholder="+1 555 000 0000" autocomplete="tel" maxlength="40">
 					<button class="icl-btn icl-btn-primary icl-submit" type="submit">Request My Personalized Demo <?php echo $icl_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></button>
-					<p class="icl-form-msg<?php echo 'ok' === $icl_status ? ' is-ok' : ( 'error' === $icl_status ? ' is-error' : '' ); ?>" role="status" aria-live="polite" data-icl-msg><?php
+					<p class="icl-form-msg<?php echo 'ok' === $icl_status ? ' is-ok' : ( in_array( $icl_status, array( 'error', 'personal' ), true ) ? ' is-error' : '' ); ?>" role="status" aria-live="polite" data-icl-msg><?php
 					if ( 'ok' === $icl_status ) {
 						echo esc_html( 'Thank you. Our analytics team will connect with you to schedule a time.' );
+					} elseif ( 'personal' === $icl_status ) {
+						echo esc_html( defined( 'INFOMETRY_CT_WORK_EMAIL_MSG' ) ? INFOMETRY_CT_WORK_EMAIL_MSG : 'Please use your company email address.' );
 					} elseif ( 'error' === $icl_status ) {
 						echo esc_html( 'Please enter your full name, a valid company email and your company.' );
 					}

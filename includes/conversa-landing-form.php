@@ -109,7 +109,7 @@ function infometry_ct_landing_lead_redirect( $status ) {
  * @param bool   $ok      Whether the lead was accepted.
  * @param string $message Message for the visitor.
  */
-function infometry_ct_landing_lead_respond( $ok, $message ) {
+function infometry_ct_landing_lead_respond( $ok, $message, $status = 'error' ) {
 	$thank_you = apply_filters( 'infometry_ct_landing_lead_thankyou_url', 'https://www.infometry.net/thank-you/' );
 
 	if ( ! empty( $_POST['icl_ajax'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
@@ -127,7 +127,42 @@ function infometry_ct_landing_lead_respond( $ok, $message ) {
 		exit;
 	}
 
-	infometry_ct_landing_lead_redirect( 'error' );
+	infometry_ct_landing_lead_redirect( $status );
+}
+
+/** Shown when a visitor uses a free or disposable email address. */
+define( 'INFOMETRY_CT_WORK_EMAIL_MSG', 'Please use your company email address. Personal emails like Gmail, Yahoo or Outlook are not accepted.' );
+
+/**
+ * Whether an email belongs to a free/personal or disposable mailbox provider.
+ * Keep the list in step with assets/js/conversa-landing.js.
+ *
+ * @param string $email Email address.
+ * @return bool
+ */
+function infometry_ct_is_personal_email( $email ) {
+	$domain = strtolower( trim( substr( strrchr( (string) $email, '@' ), 1 ) ) );
+	if ( '' === $domain ) {
+		return false;
+	}
+	$exact = array(
+		'gmail.com', 'googlemail.com', 'ymail.com', 'rocketmail.com', 'aol.com', 'msn.com',
+		'icloud.com', 'me.com', 'mac.com', 'protonmail.com', 'protonmail.ch', 'proton.me', 'pm.me',
+		'zoho.com', 'zohomail.com', 'zohomail.in', 'mail.com', 'email.com', 'inbox.com', 'gmx.com',
+		'gmx.net', 'gmx.de', 'web.de', 'rediffmail.com', 'rediff.com', 'mail.ru', 'qq.com', '163.com',
+		'126.com', 'yeah.net', 'sina.com', 'naver.com', 'hanmail.net', 'tutanota.com', 'tuta.io',
+		'tutamail.com', 'fastmail.com', 'hushmail.com', 'lycos.com', 'att.net', 'comcast.net',
+		'verizon.net', 'sbcglobal.net', 'bellsouth.net', 'cox.net', 'charter.net', 'earthlink.net',
+		'btinternet.com', 'sky.com', 'orange.fr', 'free.fr', 'laposte.net', 'libero.it', 'virgilio.it',
+		'mailinator.com', 'guerrillamail.com', 'sharklasers.com', 'yopmail.com', '10minutemail.com',
+		'temp-mail.org', 'tempmail.com', 'trashmail.com', 'getnada.com', 'maildrop.cc', 'dispostable.com',
+		'mailnesia.com', 'throwawaymail.com', 'fakeinbox.com', 'emailondeck.com', 'mohmal.com',
+	);
+	if ( in_array( $domain, $exact, true ) ) {
+		return true;
+	}
+	// Providers with many country domains: yahoo.co.in, hotmail.co.uk, outlook.in, live.com ...
+	return (bool) preg_match( '/^(yahoo|hotmail|outlook|live|windowslive|yandex|gmx|aim)\.[a-z.]+$/', $domain );
 }
 
 /** Handle a lead submitted from the landing page. */
@@ -152,6 +187,10 @@ function infometry_ct_handle_landing_lead() {
 
 	if ( '' === $name || '' === $company || ! is_email( $email ) ) {
 		infometry_ct_landing_lead_respond( false, 'Please enter your full name, a valid company email and your company.' );
+	}
+
+	if ( infometry_ct_is_personal_email( $email ) ) {
+		infometry_ct_landing_lead_respond( false, INFOMETRY_CT_WORK_EMAIL_MSG, 'personal' );
 	}
 
 	$ip  = isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) : ( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '' );

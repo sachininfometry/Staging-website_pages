@@ -203,26 +203,65 @@
       msg.className = 'icl-form-msg' + (state ? ' is-' + state : '');
     };
 
+    // Free / personal and disposable mailbox providers. Keep in step with
+    // infometry_ct_is_personal_email() in includes/conversa-landing-form.php,
+    // which enforces the same rule on the server.
+    var personalExact = ('gmail.com googlemail.com ymail.com rocketmail.com aol.com msn.com icloud.com me.com mac.com ' +
+      'protonmail.com protonmail.ch proton.me pm.me zoho.com zohomail.com zohomail.in mail.com email.com inbox.com ' +
+      'gmx.com gmx.net gmx.de web.de rediffmail.com rediff.com mail.ru qq.com 163.com 126.com yeah.net sina.com ' +
+      'naver.com hanmail.net tutanota.com tuta.io tutamail.com fastmail.com hushmail.com lycos.com att.net ' +
+      'comcast.net verizon.net sbcglobal.net bellsouth.net cox.net charter.net earthlink.net btinternet.com sky.com ' +
+      'orange.fr free.fr laposte.net libero.it virgilio.it mailinator.com guerrillamail.com sharklasers.com ' +
+      'yopmail.com 10minutemail.com temp-mail.org tempmail.com trashmail.com getnada.com maildrop.cc ' +
+      'dispostable.com mailnesia.com throwawaymail.com fakeinbox.com emailondeck.com mohmal.com').split(' ');
+    var personalFamily = /^(yahoo|hotmail|outlook|live|windowslive|yandex|gmx|aim)\.[a-z.]+$/;
+    var workEmailMsg = 'Please use your company email address. Personal emails like Gmail, Yahoo or Outlook are not accepted.';
+    var isPersonal = function (value) {
+      var domain = value.split('@').pop().toLowerCase().trim();
+      return personalExact.indexOf(domain) !== -1 || personalFamily.test(domain);
+    };
+
     var check = function () {
       var bad = null;
+      var reason = 'Please enter your full name, a valid company email and your company.';
       ['icl-name', 'icl-email', 'icl-company'].forEach(function (id) {
         var input = form.querySelector('#' + id);
         var value = input.value.trim();
         var ok = value !== '' && (input.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value));
+        if (ok && input.type === 'email' && isPersonal(value)) {
+          ok = false;
+          if (!bad) {
+            reason = workEmailMsg;
+          }
+        }
         input.setAttribute('aria-invalid', ok ? 'false' : 'true');
         if (!ok && !bad) {
           bad = input;
         }
       });
-      return bad;
+      return bad ? { input: bad, reason: reason } : null;
     };
+
+    // Tell the visitor as soon as they leave the email field, not only on submit.
+    var emailInput = form.querySelector('#icl-email');
+    if (emailInput) {
+      emailInput.addEventListener('blur', function () {
+        var value = emailInput.value.trim();
+        if (value.indexOf('@') !== -1 && isPersonal(value)) {
+          emailInput.setAttribute('aria-invalid', 'true');
+          say(workEmailMsg, 'error');
+        } else if (msg.textContent === workEmailMsg) {
+          say('', '');
+        }
+      });
+    }
 
     form.addEventListener('submit', function (event) {
       var bad = check();
       if (bad) {
         event.preventDefault();
-        say('Please enter your full name, a valid company email and your company.', 'error');
-        bad.focus();
+        say(bad.reason, 'error');
+        bad.input.focus();
         return;
       }
       if (!window.fetch || !window.FormData) {

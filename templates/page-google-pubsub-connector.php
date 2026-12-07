@@ -271,15 +271,9 @@ $ps_uses = array(
 			</div>
 			<div class="ps-conn-grid">
 				<div class="ps-msg" data-igs-reveal aria-hidden="true">
-					<header><span class="ps-msg-dot"></span><b>PubsubMessage</b><em>ACK ✓</em></header>
-					<pre class="x-mono"><span class="k">"messageId"</span>: <span class="s">"8301742619"</span>,
-<span class="k">"publishTime"</span>: <span class="s">"2026-11-26T09:41:02Z"</span>,
-<span class="k">"attributes"</span>: {
-  <span class="k">"source"</span>: <span class="s">"salesforce"</span>,
-  <span class="k">"event"</span>: <span class="s">"order.created"</span>
-},
-<span class="k">"data"</span>: <span class="s">"eyJvcmRlciI6IlNPLTQ4MjExIn0="</span></pre>
-					<div class="ps-msg-modes"><span>Source in mappings</span><span>Target in mappings</span></div>
+					<header><span class="ps-msg-win"><i></i><i></i><i></i></span><b>PubsubMessage</b><small class="x-mono">orders-events</small><em>ACK ✓</em></header>
+					<ol class="ps-code x-mono"><li><span class="p">{</span></li><li>  <span class="k">"messageId"</span><span class="p">:</span> <span class="n">"8301742619"</span><span class="p">,</span></li><li>  <span class="k">"publishTime"</span><span class="p">:</span> <span class="t">"2026-11-26T09:41:02Z"</span><span class="p">,</span></li><li>  <span class="k">"attributes"</span><span class="p">: {</span></li><li>    <span class="k">"source"</span><span class="p">:</span> <span class="s">"salesforce"</span><span class="p">,</span></li><li>    <span class="k">"event"</span><span class="p">:</span> <span class="s">"order.created"</span></li><li>  <span class="p">},</span></li><li>  <span class="k">"data"</span><span class="p">:</span> <span class="d">"eyJvcmRlciI6IlNPLTQ4MjExIn0="</span></li><li><span class="p">}</span></li></ol>
+					<div class="ps-msg-modes"><span class="is-src">Source in mappings</span><span class="is-tgt">Target in mappings</span></div>
 					<footer><span><svg><use href="#igs-shield"/></svg>Secure Agent</span><i></i><span><svg><use href="#igs-code"/></svg>Pub/Sub JAVA client libraries</span></footer>
 				</div>
 				<ul class="ps-ticks" data-igs-reveal>
@@ -333,7 +327,7 @@ $ps_uses = array(
 					</ul>
 					<?php if ( 'is-left' === $side ) : ?>
 						<div class="ps-globe" data-igs-reveal aria-hidden="true">
-							<span class="ps-globe-orbit"></span>
+							<span class="ps-globe-orbit"></span><span class="ps-globe-orbit is-inner"></span>
 							<span class="ps-globe-sphere"><i></i><i></i><i></i></span>
 							<?php foreach ( array( array( 24, 36 ), array( 33, 60 ), array( 48, 27 ), array( 54, 50 ), array( 67, 37 ), array( 72, 63 ), array( 42, 72 ), array( 79, 47 ) ) as $pi => $pin ) : ?>
 								<b class="ps-pin" style="left:<?php echo (int) $pin[0]; ?>%;top:<?php echo (int) $pin[1]; ?>%;--d:<?php echo (int) ( $pi * 300 ); ?>ms"></b>

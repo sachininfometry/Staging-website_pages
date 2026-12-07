@@ -80,6 +80,16 @@ function infometry_ct_megamenu_path( $url ) {
 function infometry_ct_megamenu_icon( $url, $title ) {
 	$path = infometry_ct_megamenu_path( $url );
 	$map  = array(
+		// Blog categories: a logo for every topic (brand logo, or a logo-style mark for general topics).
+		'/category/blog/idmc-connector'      => 'img:informatica-product-mark.png',
+		'/category/blog/powercenter'         => 'img:informatica-mark.png',
+		'/category/blog/salesforce'          => 'img:google-sheets/eco-salesforce.png',
+		'/category/blog/tableau'             => 'img:google-sheets/eco-tableau.svg',
+		'/category/blog/power-bi'            => 'img:menu/power-bi.svg',
+		'/category/blog/analytics-solutions' => 'img:menu/topic-analytics.svg',
+		'/category/blog/cloud-data-integration' => 'img:menu/topic-integration.svg',
+		'/category/blog/accelerators'        => 'img:menu/topic-accelerators.svg',
+		'/category/blog/mdm'                 => 'img:menu/topic-mdm.svg',
 		'infofiscus-conversa'          => 'img:infofiscus-conversa-mark.png',
 		'informatica-connectors'       => 'img:informatica-product-mark.png',
 		'google-cloud-connectors'      => 'ic:cloud',
@@ -451,7 +461,7 @@ function infometry_ct_megamenu_solo_feats( $item ) {
 	$data = array(
 		'infofiscus-conversa'   => array(
 			array( array( 'Seconds', 'to an answer' ), array( 'No SQL', 'plain English' ), array( 'Governed', 'data only' ) ),
-			array( array( 'chat', 'Ask in natural language', 'Plain-English questions, no SQL.' ), array( 'chart', 'Instant business insights', 'Answers in seconds from governed data.' ), array( 'check', 'Enterprise-grade security', 'Role-based access and audit trails.' ), array( 'target', 'Actionable recommendations', 'Next steps, not just numbers.' ) ),
+			array( array( 'chat', 'Ask in natural language', 'Plain-English questions, no SQL.', 'icp-workflow' ), array( 'chart', 'Instant business insights', 'Answers in seconds from governed data.', 'icp-capabilities' ), array( 'check', 'Enterprise-grade security', 'Role-based access and audit trails.', 'icp-comparison' ), array( 'target', 'Actionable recommendations', 'Next steps, not just numbers.', 'icp-use-cases' ) ),
 		),
 		'snowflake-solutions'   => array(
 			array( array( 'End-to-end', 'migration' ), array( 'Agentic AI', 'use cases' ), array( 'Governed', 'models' ) ),
@@ -488,7 +498,9 @@ function infometry_ct_megamenu_solo_feats( $item ) {
 		}
 		$html = '<div class="imm-feats">';
 		foreach ( $d[1] as $i => $f ) {
-			$html .= '<div class="imm-feat" style="--i:' . (int) $i . '"><span class="imm-ic is-line"><svg aria-hidden="true"><use href="#imm-' . esc_attr( $f[0] ) . '"/></svg></span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small></div>';
+			// Each card opens its page; where the page has a matching section, it lands on that section.
+			$href  = strtok( $item['url'], '#' ) . ( empty( $f[3] ) ? '' : '#' . $f[3] );
+			$html .= '<a class="imm-feat" href="' . esc_url( $href ) . '" style="--i:' . (int) $i . '"><span class="imm-ic is-line"><svg aria-hidden="true"><use href="#imm-' . esc_attr( $f[0] ) . '"/></svg></span><b>' . esc_html( $f[1] ) . '</b><small>' . esc_html( $f[2] ) . '</small><i class="imm-feat-go" aria-hidden="true">→</i></a>';
 		}
 		return $html . '</div>';
 	}

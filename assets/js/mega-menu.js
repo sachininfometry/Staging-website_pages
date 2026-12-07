@@ -227,7 +227,7 @@
   // Icons and descriptions from the desktop panels, by link and by label.
   var byHref = {};
   var byName = {};
-  Array.prototype.forEach.call(document.querySelectorAll('[data-imm-panel] a[href], [data-imm-panel] .imm-tab'), function (el) {
+  Array.prototype.forEach.call(document.querySelectorAll('[data-imm-panel] a[href]:not(.imm-feat), [data-imm-panel] .imm-tab'), function (el) {
     var ic = el.querySelector('.imm-ic');
     var sm = el.querySelector('.imm-tx small, .imm-solo-tx small');
     var rec = { ic: ic ? ic.outerHTML : '', d: sm ? text(sm) : '' };

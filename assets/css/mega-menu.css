@@ -749,3 +749,10 @@
   .imm-m-chip span:last-child { overflow: visible; text-overflow: clip; overflow-wrap: normal; word-break: normal; hyphens: none; }
   .imm-m-grp + .imm-m-grp, .imm-m-row + .imm-m-grp, .imm-m-grp + .imm-m-row { border-top-color: #e3eaf6; }
 }
+
+/* Solo feature cards are links: each opens its page (Conversa: the matching section). */
+a.imm-feat { color: inherit; text-decoration: none !important; cursor: pointer; }
+a.imm-feat:focus-visible { outline: 2px solid #1f6fff; outline-offset: 2px; }
+.imm-feat-go { position: absolute; top: 12px; right: 12px; color: #1f6fff; font-size: 15px; font-style: normal; font-weight: 800; opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease; }
+a.imm-feat:hover .imm-feat-go, a.imm-feat:focus-visible .imm-feat-go { opacity: 1; transform: none; }
+.imm-feat { position: relative; }

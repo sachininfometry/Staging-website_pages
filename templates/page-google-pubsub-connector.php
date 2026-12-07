@@ -197,7 +197,7 @@ $ps_uses = array(
 	<?php include INFOMETRY_CT_PATH . 'templates/partials/connector-sprite.php'; ?>
 	<?php $pg_sprite(); ?>
 
-	<!-- Hero: copy left; right, a topic fanning publishers out to subscriptions -->
+	<!-- Hero: copy left; right, IDMC reading and writing Pub/Sub and any app -->
 	<section class="igs-hero ps-hero" aria-labelledby="ps-title">
 		<div class="igs-shell igs-hero-grid ps-hero-grid">
 			<div class="igs-hero-copy ps-hero-copy">
@@ -214,7 +214,7 @@ $ps_uses = array(
 				</div>
 			</div>
 
-			<div class="ps-bus" data-ps-bus aria-label="Animated example: Salesforce, NetSuite and other applications publish messages to a Google Pub/Sub topic, which fans them out to subscriptions read by Informatica IDMC">
+			<div class="ps-bus" data-ps-bus aria-label="Animated example: Infometry's connector lets Informatica IDMC read from and write to Google Pub/Sub, and move those messages to and from any application such as Salesforce, NetSuite or Snowflake">
 				<header class="ps-bus-head" aria-hidden="true">
 					<span class="ps-bus-live"><i></i>Streaming</span>
 					<span class="ps-bus-path x-mono">projects/<b>infometry</b>/topics/<b>orders-events</b></span>
@@ -225,36 +225,36 @@ $ps_uses = array(
 							<linearGradient id="ps-g-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
 							<linearGradient id="ps-g-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7cc4ff"/></linearGradient>
 						</defs>
-						<path id="ps-p1" d="M93 74 C93 118 300 100 300 146"/>
-						<path id="ps-p2" d="M300 74 V146"/>
-						<path id="ps-p3" d="M507 74 C507 118 300 100 300 146"/>
-						<path id="ps-s1" class="is-out" d="M300 294 C300 340 93 322 93 366"/>
-						<path id="ps-s2" class="is-out" d="M300 294 V366"/>
-						<path id="ps-s3" class="is-out" d="M300 294 C300 340 507 322 507 366"/>
-						<?php foreach ( array( 'p1' => '0s', 'p2' => '-.6s', 'p3' => '-1.2s' ) as $p => $d ) : ?>
-							<circle class="ps-dot" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+						<path id="ps-rd" class="is-v" d="M270 57 V220"/>
+						<path id="ps-wr" class="is-v is-up" d="M330 220 V57"/>
+						<?php foreach ( array( 'a1' => 68, 'a2' => 223, 'a3' => 377, 'a4' => 532 ) as $p => $x ) : ?>
+							<path id="ps-<?php echo esc_attr( $p ); ?>" class="is-out" d="M300 220 C300 320 <?php echo (int) $x; ?> 300 <?php echo (int) $x; ?> 391"/>
 						<?php endforeach; ?>
-						<?php foreach ( array( 's1' => '-.3s', 's2' => '-.9s', 's3' => '-1.5s' ) as $p => $d ) : ?>
-							<circle class="ps-dot is-out" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+						<?php foreach ( array( 'rd' => '0s', 'wr' => '-.9s' ) as $p => $d ) : ?>
+							<circle class="ps-dot<?php echo 'wr' === $p ? ' is-out' : ''; ?>" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+						<?php endforeach; ?>
+						<?php foreach ( array( 'a1' => '0s', 'a2' => '-.5s', 'a3' => '-1s', 'a4' => '-1.5s' ) as $p => $d ) : ?>
+							<circle class="ps-dot is-out" r="5"><animateMotion dur="2.2s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+							<circle class="ps-dot" r="4"><animateMotion dur="2.2s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
 						<?php endforeach; ?>
 					</svg>
-					<div class="ps-row is-pub">
+					<div class="ps-node is-ps">
+						<span class="ps-node-logo"><?php $pgi( $ps ); ?></span>
+						<span><b>Google Pub/Sub</b><em><i data-ps-pub>12,480</i> messages</em></span>
+					</div>
+					<small class="ps-lane is-rd">read ↓</small>
+					<small class="ps-lane is-wr">↑ write</small>
+					<div class="ps-node is-idmc">
+						<span class="ps-node-ring"></span>
+						<span class="ps-node-logo"><?php $pgi( $idmc ); ?></span>
+						<span><b>Informatica IDMC</b><em>Infometry Pub/Sub Connector</em></span>
+					</div>
+					<small class="ps-lane is-any">any source ⇄ any target</small>
+					<div class="ps-row is-sub">
 						<span><?php $pgi( $e . 'salesforce.png' ); ?><b>Salesforce</b></span>
 						<span><?php $pgi( $e . 'netsuite.png' ); ?><b>NetSuite</b></span>
-						<span><svg><use href="#igs-cloud"/></svg><b>Your apps</b></span>
-					</div>
-					<small class="ps-lane is-pub">publish</small>
-					<div class="ps-topic">
-						<span class="ps-topic-ring"></span>
-						<span class="ps-topic-logo"><?php $pgi( $ps ); ?></span>
-						<b>orders-events</b>
-						<em><i data-ps-pub>12,480</i> published</em>
-					</div>
-					<small class="ps-lane is-sub">deliver</small>
-					<div class="ps-row is-sub">
-						<span><?php $pgi( $idmc ); ?><b>idmc-sub</b><em data-ps-ack>4,160</em></span>
-						<span><svg><use href="#igs-chart"/></svg><b>analytics-sub</b><em data-ps-ack>4,160</em></span>
-						<span><svg><use href="#igs-db"/></svg><b>warehouse-sub</b><em data-ps-ack>4,160</em></span>
+						<span><?php $pgi( $e . 'snowflake.png' ); ?><b>Snowflake</b></span>
+						<span class="is-more"><svg><use href="#igs-cloud"/></svg><b>350+ apps</b></span>
 					</div>
 				</div>
 			</div>

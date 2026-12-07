@@ -222,8 +222,8 @@ $ps_uses = array(
 				<div class="ps-bus-stage" aria-hidden="true">
 					<svg class="ps-bus-svg" viewBox="0 0 600 440" preserveAspectRatio="none" focusable="false">
 						<defs>
-							<linearGradient id="ps-g-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7df"/><stop offset="1" stop-color="#7c8bff"/></linearGradient>
-							<linearGradient id="ps-g-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8bff"/><stop offset="1" stop-color="#ff8fd1"/></linearGradient>
+							<linearGradient id="ps-g-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#3b82f6"/></linearGradient>
+							<linearGradient id="ps-g-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#7cc4ff"/></linearGradient>
 						</defs>
 						<path id="ps-p1" d="M93 74 C93 118 300 100 300 146"/>
 						<path id="ps-p2" d="M300 74 V146"/>

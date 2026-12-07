@@ -197,9 +197,9 @@ $ps_uses = array(
 	<?php include INFOMETRY_CT_PATH . 'templates/partials/connector-sprite.php'; ?>
 	<?php $pg_sprite(); ?>
 
-	<!-- Hero: publishers → topic → subscriptions (fan-out) -->
+	<!-- Hero: copy left; right, a topic fanning publishers out to subscriptions -->
 	<section class="igs-hero ps-hero" aria-labelledby="ps-title">
-		<div class="igs-shell ps-hero-wrap">
+		<div class="igs-shell igs-hero-grid ps-hero-grid">
 			<div class="igs-hero-copy ps-hero-copy">
 				<span class="igs-badge"><i></i>100% Informatica Certified · IDMC (formerly IICS)</span>
 				<h1 id="ps-title">Infometry’s Google Pub/Sub Connector for <em>Informatica</em></h1>
@@ -215,78 +215,81 @@ $ps_uses = array(
 			</div>
 
 			<div class="ps-bus" data-ps-bus aria-label="Animated example: Salesforce, NetSuite and other applications publish messages to a Google Pub/Sub topic, which fans them out to subscriptions read by Informatica IDMC">
-				<svg class="ps-bus-svg" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-					<defs>
-						<linearGradient id="ps-g-in" x1="0" x2="1"><stop offset="0" stop-color="#5ee7df"/><stop offset="1" stop-color="#7c8bff"/></linearGradient>
-						<linearGradient id="ps-g-out" x1="0" x2="1"><stop offset="0" stop-color="#7c8bff"/><stop offset="1" stop-color="#ff8fd1"/></linearGradient>
-					</defs>
-					<path id="ps-p1" d="M190 80 C300 80 330 210 420 210"/>
-					<path id="ps-p2" d="M190 210 H420"/>
-					<path id="ps-p3" d="M190 340 C300 340 330 210 420 210"/>
-					<path id="ps-s1" class="is-out" d="M580 210 C670 210 700 80 810 80"/>
-					<path id="ps-s2" class="is-out" d="M580 210 H810"/>
-					<path id="ps-s3" class="is-out" d="M580 210 C670 210 700 340 810 340"/>
-					<?php foreach ( array( 'p1' => '0s', 'p2' => '-.7s', 'p3' => '-1.4s' ) as $p => $d ) : ?>
-						<circle class="ps-dot" r="7"><animateMotion dur="2.1s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
-					<?php endforeach; ?>
-					<?php foreach ( array( 's1', 's2', 's3' ) as $p ) : ?>
-						<?php foreach ( array( '-.35s', '-1.05s', '-1.75s' ) as $d ) : ?>
-							<circle class="ps-dot is-out" r="6"><animateMotion dur="2.1s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+				<header class="ps-bus-head" aria-hidden="true">
+					<span class="ps-bus-live"><i></i>Streaming</span>
+					<span class="ps-bus-path x-mono">projects/<b>infometry</b>/topics/<b>orders-events</b></span>
+				</header>
+				<div class="ps-bus-stage" aria-hidden="true">
+					<svg class="ps-bus-svg" viewBox="0 0 600 440" preserveAspectRatio="none" focusable="false">
+						<defs>
+							<linearGradient id="ps-g-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ee7df"/><stop offset="1" stop-color="#7c8bff"/></linearGradient>
+							<linearGradient id="ps-g-out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c8bff"/><stop offset="1" stop-color="#ff8fd1"/></linearGradient>
+						</defs>
+						<path id="ps-p1" d="M93 74 C93 118 300 100 300 146"/>
+						<path id="ps-p2" d="M300 74 V146"/>
+						<path id="ps-p3" d="M507 74 C507 118 300 100 300 146"/>
+						<path id="ps-s1" class="is-out" d="M300 294 C300 340 93 322 93 366"/>
+						<path id="ps-s2" class="is-out" d="M300 294 V366"/>
+						<path id="ps-s3" class="is-out" d="M300 294 C300 340 507 322 507 366"/>
+						<?php foreach ( array( 'p1' => '0s', 'p2' => '-.6s', 'p3' => '-1.2s' ) as $p => $d ) : ?>
+							<circle class="ps-dot" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
 						<?php endforeach; ?>
-					<?php endforeach; ?>
-				</svg>
-				<div class="ps-col is-pub" aria-hidden="true">
-					<small>Publishers</small>
-					<span><?php $pgi( $e . 'salesforce.png' ); ?><b>Salesforce</b></span>
-					<span><?php $pgi( $e . 'netsuite.png' ); ?><b>NetSuite</b></span>
-					<span><svg><use href="#igs-cloud"/></svg><b>Your apps</b></span>
-				</div>
-				<div class="ps-topic" aria-hidden="true">
-					<span class="ps-topic-ring"></span>
-					<span class="ps-topic-logo"><?php $pgi( $ps ); ?></span>
-					<b>orders-events</b>
-					<small>topic</small>
-					<em><i data-ps-pub>12,480</i> published</em>
-				</div>
-				<div class="ps-col is-sub" aria-hidden="true">
-					<small>Subscriptions</small>
-					<span><?php $pgi( $idmc ); ?><b>idmc-sub</b><em data-ps-ack>4,160</em></span>
-					<span><svg><use href="#igs-chart"/></svg><b>analytics-sub</b><em data-ps-ack>4,160</em></span>
-					<span><svg><use href="#igs-db"/></svg><b>warehouse-sub</b><em data-ps-ack>4,160</em></span>
+						<?php foreach ( array( 's1' => '-.3s', 's2' => '-.9s', 's3' => '-1.5s' ) as $p => $d ) : ?>
+							<circle class="ps-dot is-out" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+						<?php endforeach; ?>
+					</svg>
+					<div class="ps-row is-pub">
+						<span><?php $pgi( $e . 'salesforce.png' ); ?><b>Salesforce</b></span>
+						<span><?php $pgi( $e . 'netsuite.png' ); ?><b>NetSuite</b></span>
+						<span><svg><use href="#igs-cloud"/></svg><b>Your apps</b></span>
+					</div>
+					<small class="ps-lane is-pub">publish</small>
+					<div class="ps-topic">
+						<span class="ps-topic-ring"></span>
+						<span class="ps-topic-logo"><?php $pgi( $ps ); ?></span>
+						<b>orders-events</b>
+						<em><i data-ps-pub>12,480</i> published</em>
+					</div>
+					<small class="ps-lane is-sub">deliver</small>
+					<div class="ps-row is-sub">
+						<span><?php $pgi( $idmc ); ?><b>idmc-sub</b><em data-ps-ack>4,160</em></span>
+						<span><svg><use href="#igs-chart"/></svg><b>analytics-sub</b><em data-ps-ack>4,160</em></span>
+						<span><svg><use href="#igs-db"/></svg><b>warehouse-sub</b><em data-ps-ack>4,160</em></span>
+					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- The connector: copy + a message on the wire -->
+	<!-- The connector: centered head, message + capabilities side by side -->
 	<section class="x-sec ps-conn" aria-labelledby="ps-conn-title">
-		<div class="igs-shell x-grid2">
-			<div class="x-copy" data-igs-reveal>
+		<div class="igs-shell">
+			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Native IDMC interface</span>
 				<h2 id="ps-conn-title">Informatica Google <em>Pub/Sub</em> Connector</h2>
 				<p>Designed for smooth data integration, the connector enables direct connectivity between Informatica IDMC and Google Pub/Sub. It supports both source and target functions in mappings and mapping tasks. When executing a task or mapping, the Secure Agent leverages Google Pub/Sub’s JAVA client libraries to ensure secure and efficient data exchange.</p>
-				<ul class="ps-ticks">
-					<li>Publish to Topics and retrieve messages from subscriptions dynamically</li>
-					<li>Supports multiple operations</li>
-					<li>Unlimited usage – no restrictions on endpoints</li>
-					<li>Integrates seamlessly with Salesforce and other applications</li>
-					<li>Supports both Data Synchronization and Mapping Tasks</li>
-				</ul>
 			</div>
-			<div class="ps-msg" data-igs-reveal aria-hidden="true">
-				<header><span class="ps-msg-dot"></span><b>PubsubMessage</b><em>ACK ✓</em></header>
-				<pre class="x-mono"><span class="k">"messageId"</span>: <span class="s">"8301742619"</span>,
+			<div class="ps-conn-grid">
+				<div class="ps-msg" data-igs-reveal aria-hidden="true">
+					<header><span class="ps-msg-dot"></span><b>PubsubMessage</b><em>ACK ✓</em></header>
+					<pre class="x-mono"><span class="k">"messageId"</span>: <span class="s">"8301742619"</span>,
 <span class="k">"publishTime"</span>: <span class="s">"2026-11-26T09:41:02Z"</span>,
 <span class="k">"attributes"</span>: {
   <span class="k">"source"</span>: <span class="s">"salesforce"</span>,
   <span class="k">"event"</span>: <span class="s">"order.created"</span>
 },
 <span class="k">"data"</span>: <span class="s">"eyJvcmRlciI6IlNPLTQ4MjExIn0="</span></pre>
-				<div class="ps-msg-modes"><span class="is-on">Source in mappings</span><span class="is-on">Target in mappings</span></div>
-				<footer><span><svg><use href="#igs-shield"/></svg>Secure Agent</span><i></i><span><svg><use href="#igs-code"/></svg>Pub/Sub JAVA client libraries</span></footer>
+					<div class="ps-msg-modes"><span>Source in mappings</span><span>Target in mappings</span></div>
+					<footer><span><svg><use href="#igs-shield"/></svg>Secure Agent</span><i></i><span><svg><use href="#igs-code"/></svg>Pub/Sub JAVA client libraries</span></footer>
+				</div>
+				<ul class="ps-ticks" data-igs-reveal>
+					<li><span class="x-mono">01</span>Publish to Topics and retrieve messages from subscriptions dynamically</li>
+					<li><span class="x-mono">02</span>Supports multiple operations</li>
+					<li><span class="x-mono">03</span>Unlimited usage – no restrictions on endpoints</li>
+					<li><span class="x-mono">04</span>Integrates seamlessly with Salesforce and other applications</li>
+					<li><span class="x-mono">05</span>Supports both Data Synchronization and Mapping Tasks</li>
+				</ul>
 			</div>
-		</div>
-		<div class="igs-shell">
 			<p class="ps-ai" data-igs-reveal><svg><use href="#igs-bolt"/></svg><span>With Agentic AI-driven automation, the Pub/Sub Connector evolves beyond standard messaging to support intelligent event handling, adaptive routing, and predictive analytics for enterprises running large-scale data pipelines.</span></p>
 			<div class="ps-links" data-igs-reveal>
 				<a href="#freetrial" class="is-main">Free Trial <svg><use href="#igs-arrow"/></svg></a>
@@ -297,50 +300,55 @@ $ps_uses = array(
 		</div>
 	</section>
 
-	<!-- How to use: a queue of acknowledged messages -->
+	<!-- How to use: four acknowledged messages on one track -->
 	<section class="x-sec x-dark ps-how" aria-labelledby="ps-how-title">
-		<div class="igs-shell ps-how-grid">
-			<div class="x-copy" data-igs-reveal>
+		<div class="igs-shell">
+			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Get started</span>
 				<h2 id="ps-how-title">How Can You Use Our Connector</h2>
 				<p>Four messages from request to production, each one acknowledged by our team.</p>
 			</div>
 			<ol class="ps-queue">
-				<li data-igs-reveal><span class="x-mono">msg-01</span><p>Enable it from IDMC (Formerly known as IICS) and contact us for activating the license.</p><em>ACK</em></li>
-				<li data-igs-reveal><span class="x-mono">msg-02</span><p>Customers can go to <a href="<?php echo esc_url( $marketplace_url ); ?>" target="_blank" rel="noopener">Informatica Marketplace</a>, search for Infometry’s Connector, and click on Start Free Trial to send us a request.</p><em>ACK</em></li>
-				<li data-igs-reveal><span class="x-mono">msg-03</span><p>For paid or subscription licenses, reach out to us directly for provisioning.</p><em>ACK</em></li>
-				<li data-igs-reveal><span class="x-mono">msg-04</span><p>Two license models are available: Trial license (valid for 30 days) &amp; Paid subscription license</p><em>ACK</em></li>
+				<li data-igs-reveal><span class="ps-q-node x-mono">01</span><div><span class="x-mono">msg-01</span><p>Enable it from IDMC (Formerly known as IICS) and contact us for activating the license.</p><em>ACK</em></div></li>
+				<li data-igs-reveal><span class="ps-q-node x-mono">02</span><div><span class="x-mono">msg-02</span><p>Customers can go to <a href="<?php echo esc_url( $marketplace_url ); ?>" target="_blank" rel="noopener">Informatica Marketplace</a>, search for Infometry’s Connector, and click on Start Free Trial to send us a request.</p><em>ACK</em></div></li>
+				<li data-igs-reveal><span class="ps-q-node x-mono">03</span><div><span class="x-mono">msg-03</span><p>For paid or subscription licenses, reach out to us directly for provisioning.</p><em>ACK</em></div></li>
+				<li data-igs-reveal><span class="ps-q-node x-mono">04</span><div><span class="x-mono">msg-04</span><p>Two license models are available: Trial license (valid for 30 days) &amp; Paid subscription license</p><em>ACK</em></div></li>
 			</ol>
 		</div>
 	</section>
 
-	<!-- Features: global regions + capability list -->
-	<section class="x-sec ps-feat" aria-labelledby="ps-feat-title">
+	<!-- Features: globe in the middle, three capabilities on each side -->
+	<section class="x-sec x-soft ps-feat" aria-labelledby="ps-feat-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Features</span>
 				<h2 id="ps-feat-title">Features of Google Pub/Sub Connector</h2>
 			</div>
 			<div class="ps-feat-grid">
-				<div class="ps-globe" data-igs-reveal aria-hidden="true">
-					<span class="ps-globe-sphere"><i></i><i></i><i></i></span>
-					<?php foreach ( array( array( 22, 34 ), array( 30, 58 ), array( 48, 28 ), array( 55, 48 ), array( 66, 36 ), array( 72, 62 ), array( 40, 70 ), array( 80, 44 ) ) as $pi => $pin ) : ?>
-						<b class="ps-pin" style="left:<?php echo (int) $pin[0]; ?>%;top:<?php echo (int) $pin[1]; ?>%;--d:<?php echo (int) ( $pi * 300 ); ?>ms"></b>
-					<?php endforeach; ?>
-					<small>All Google Cloud regions</small>
-				</div>
-				<ul class="ps-feats">
-					<?php foreach ( $ps_features as $f ) : ?>
-						<li data-igs-reveal><span><svg><use href="#<?php echo esc_attr( $f[0] ); ?>"/></svg></span><p><b><?php echo esc_html( $f[1] ); ?></b> – <?php echo esc_html( $f[2] ); ?></p></li>
-					<?php endforeach; ?>
-					<li class="is-ai" data-igs-reveal><span><svg><use href="#igs-bolt"/></svg></span><p><b>Agentic AI Advantage</b> – Enable self-optimizing, automated event workflows that learn and adapt as data streams evolve.</p></li>
-				</ul>
+				<?php foreach ( array( 'is-left' => array_slice( $ps_features, 0, 3 ), 'is-right' => array_slice( $ps_features, 3, 3 ) ) as $side => $list ) : ?>
+					<ul class="ps-feats <?php echo esc_attr( $side ); ?>">
+						<?php foreach ( $list as $f ) : ?>
+							<li data-igs-reveal><span><svg><use href="#<?php echo esc_attr( $f[0] ); ?>"/></svg></span><p><b><?php echo esc_html( $f[1] ); ?></b><span class="ps-sep"> – </span><?php echo esc_html( $f[2] ); ?></p></li>
+						<?php endforeach; ?>
+					</ul>
+					<?php if ( 'is-left' === $side ) : ?>
+						<div class="ps-globe" data-igs-reveal aria-hidden="true">
+							<span class="ps-globe-orbit"></span>
+							<span class="ps-globe-sphere"><i></i><i></i><i></i></span>
+							<?php foreach ( array( array( 24, 36 ), array( 33, 60 ), array( 48, 27 ), array( 54, 50 ), array( 67, 37 ), array( 72, 63 ), array( 42, 72 ), array( 79, 47 ) ) as $pi => $pin ) : ?>
+								<b class="ps-pin" style="left:<?php echo (int) $pin[0]; ?>%;top:<?php echo (int) $pin[1]; ?>%;--d:<?php echo (int) ( $pi * 300 ); ?>ms"></b>
+							<?php endforeach; ?>
+							<small>All Google Cloud regions</small>
+						</div>
+					<?php endif; ?>
+				<?php endforeach; ?>
 			</div>
+			<p class="ps-feat-ai" data-igs-reveal><span><svg><use href="#igs-bolt"/></svg></span><span><b>Agentic AI Advantage</b> – Enable self-optimizing, automated event workflows that learn and adapt as data streams evolve.</span></p>
 		</div>
 	</section>
 
 	<!-- Use cases as subscriptions -->
-	<section class="x-sec x-soft ps-uses" aria-labelledby="ps-uses-title">
+	<section class="x-sec ps-uses" aria-labelledby="ps-uses-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Use cases</span>
@@ -349,9 +357,12 @@ $ps_uses = array(
 			<div class="ps-subs">
 				<?php foreach ( $ps_uses as $ui => $use ) : ?>
 					<article class="ps-sub<?php echo 4 === $ui ? ' is-ai' : ''; ?>" data-igs-reveal>
-						<header><span><svg><use href="#<?php echo esc_attr( $use[2] ); ?>"/></svg></span><code class="x-mono">subscriptions/<b><?php echo esc_html( $use[0] ); ?></b></code></header>
-						<p><?php echo esc_html( $use[1] ); ?></p>
-						<footer aria-hidden="true"><i></i><i></i><i></i><small>delivering</small></footer>
+						<span class="ps-sub-ic"><svg><use href="#<?php echo esc_attr( $use[2] ); ?>"/></svg></span>
+						<div class="ps-sub-body">
+							<span class="ps-sub-name x-mono">subscriptions/<b><?php echo esc_html( $use[0] ); ?></b></span>
+							<p><?php echo esc_html( $use[1] ); ?></p>
+						</div>
+						<span class="ps-sub-live" aria-hidden="true"><i></i><i></i><i></i>delivering</span>
 					</article>
 				<?php endforeach; ?>
 			</div>
@@ -393,7 +404,7 @@ $ps_uses = array(
 	</section>
 
 	<!-- Other products -->
-	<section class="igs-section igs-related" aria-labelledby="pg-related-title">
+	<section class="igs-section igs-related ps-related" aria-labelledby="pg-related-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Explore more</span>
@@ -404,6 +415,7 @@ $ps_uses = array(
 					<a class="igs-related-card" href="<?php echo esc_url( home_url( $card[0] ) ); ?>" data-igs-reveal>
 						<span><?php $pgi( $card[1], '', 'igs-pipe-generic' ); ?></span>
 						<div><h3><?php echo esc_html( $card[2] ); ?></h3><p><?php echo esc_html( $card[3] ); ?></p><em>Read more <svg><use href="#igs-arrow"/></svg></em></div>
+						<i class="ps-rel-go" aria-hidden="true"><svg><use href="#igs-arrow"/></svg></i>
 					</a>
 				<?php endforeach; ?>
 			</div>

@@ -228,14 +228,18 @@ $ps_uses = array(
 						<path id="ps-p1" d="M93 74 C93 118 300 100 300 146"/>
 						<path id="ps-p2" d="M300 74 V146"/>
 						<path id="ps-p3" d="M507 74 C507 118 300 100 300 146"/>
-						<path id="ps-s1" class="is-out" d="M300 400 C300 490 93 460 93 551"/>
-						<path id="ps-s2" class="is-out" d="M300 400 V551"/>
-						<path id="ps-s3" class="is-out" d="M300 400 C300 490 507 460 507 551"/>
+						<path id="ps-s1" class="is-out" d="M300 400 C300 490 68 460 68 551"/>
+						<path id="ps-s2" class="is-out" d="M300 400 C300 490 223 460 223 551"/>
+						<path id="ps-s3" class="is-out" d="M300 400 C300 490 377 460 377 551"/>
+						<path id="ps-s4" class="is-out" d="M300 400 C300 490 532 460 532 551"/>
 						<?php foreach ( array( 'p1' => '0s', 'p2' => '-.6s', 'p3' => '-1.2s' ) as $p => $d ) : ?>
 							<circle class="ps-dot" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
 						<?php endforeach; ?>
-						<?php foreach ( array( 's1' => '-.3s', 's2' => '-.9s', 's3' => '-1.5s' ) as $p => $d ) : ?>
+						<?php foreach ( array( 's1' => '-.3s', 's2' => '-.75s', 's3' => '-1.2s', 's4' => '-1.65s' ) as $p => $d ) : ?>
 							<circle class="ps-dot is-out" r="5"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
+						<?php endforeach; ?>
+						<?php foreach ( array( 's1' => '-1.1s', 's2' => '-1.55s', 's3' => '-.4s', 's4' => '-.85s' ) as $p => $d ) : ?>
+							<circle class="ps-dot" r="4"><animateMotion dur="1.8s" begin="<?php echo esc_attr( $d ); ?>" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#ps-<?php echo esc_attr( $p ); ?>"/></animateMotion></circle>
 						<?php endforeach; ?>
 						<path id="ps-rd" class="is-v" d="M270 220 V400"/>
 						<path id="ps-wr" class="is-v is-up" d="M330 400 V220"/>
@@ -267,6 +271,7 @@ $ps_uses = array(
 						<span><svg><use href="#igs-chart"/></svg><b>analytics-sub</b><em data-ps-ack>4,160</em></span>
 						<span><?php $pgi( $idmc ); ?><b>idmc-sub</b><em data-ps-ack>4,160</em></span>
 						<span><svg><use href="#igs-db"/></svg><b>warehouse-sub</b><em data-ps-ack>4,160</em></span>
+						<span class="is-more"><svg><use href="#igs-cloud"/></svg><b>350+ apps</b></span>
 					</div>
 				</div>
 			</div>

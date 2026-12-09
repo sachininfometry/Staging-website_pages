@@ -194,21 +194,36 @@ $bt_connector = array(
 	'Enables Mapping Tasks and Data Synchronization.',
 	'Integrates natively with other databases like MySQL, Oracle, and BigQuery.',
 );
+$bt_conn_icons = array( 'igs-sync', 'igs-nodes', 'igs-grid', 'igs-cloud', 'igs-layers', 'igs-code', 'igs-db' );
 $bt_features = array(
-	array( 'igs-shield', '100% Informatica Certified native interface.', 'is-a', 'Certified native interface', 'cert' ),
-	array( 'igs-chart', 'Real-Time Data Analytics powered by direct integration.', 'is-b', 'Real-time analytics', 'spark' ),
-	array( 'igs-layers', 'Supports row-level and column-family operations.', 'is-a', 'Row & column-family operations', 'grid' ),
-	array( 'pg-rocket', 'Enables read, insert, and delete operations at scale.', 'is-b', 'Read, insert & delete at scale', 'ops' ),
-	array( 'igs-sync', 'Data Synchronization & ETL-ready for enterprise workloads.', 'is-a', 'Sync & ETL-ready', 'sync' ),
-	array( 'igs-db', 'Integrates with enterprise apps and databases including Oracle, MySQL, and BigQuery.', 'is-b', 'Enterprise integrations', 'apps' ),
+	array( 'igs-shield', '100% Informatica Certified native interface.', 'Certified native interface', 'cert' ),
+	array( 'igs-chart', 'Real-Time Data Analytics powered by direct integration.', 'Real-time analytics', 'spark' ),
+	array( 'igs-layers', 'Supports row-level and column-family operations.', 'Row & column-family operations', 'grid' ),
+	array( 'pg-rocket', 'Enables read, insert, and delete operations at scale.', 'Read, insert & delete at scale', 'ops' ),
+	array( 'igs-sync', 'Data Synchronization & ETL-ready for enterprise workloads.', 'Sync & ETL-ready', 'sync' ),
+	array( 'igs-db', 'Integrates with enterprise apps and databases including Oracle, MySQL, and BigQuery.', 'Enterprise integrations', 'apps' ),
+);
+$bt_steps = array(
+	'Google Cloud Bigtable structures data in massively scalable tables, functioning as a sorted key/value map.',
+	'Each table consists of rows representing individual entities and columns storing corresponding values.',
+	'Rows are indexed using a unique row key, while related columns are grouped into column families.',
+	'Each column is uniquely identified by a combination of the column family and a column qualifier.',
+);
+$bt_map_rows = array(
+	array( 'user#0981#20261121', 'Noah Park', 'KR', '722', '$188.40' ),
+	array( 'user#1042#20261121', 'Emily Carter', 'US', '1,317', '$428.10' ),
+	array( 'user#2219#20261121', 'Liam Smith', 'UK', '846', '$203.55' ),
+	array( 'user#3307#20261121', 'Ana Ruiz', 'ES', '2,051', '$690.00' ),
+	array( 'user#4410#20261122', 'Kenji Mori', 'JP', '1,102', '$356.75' ),
 );
 ?>
 <main class="igs-page pg-page bt-page" id="igs-main">
 	<?php include INFOMETRY_CT_PATH . 'templates/partials/connector-sprite.php'; ?>
 	<?php $pg_sprite(); ?>
 
-	<!-- Hero: a wide-column table being scanned by row key -->
+	<!-- Hero: copy left; right, a Bigtable console you can drive (read, insert, delete by row key) -->
 	<section class="igs-hero bt-hero" aria-labelledby="bt-title">
+		<span class="bt-hero-grid-bg" aria-hidden="true"></span>
 		<div class="igs-shell igs-hero-grid bt-hero-grid">
 			<div class="igs-hero-copy">
 				<span class="igs-badge"><i></i>100% Informatica Certified · IDMC (formerly IICS)</span>
@@ -224,80 +239,85 @@ $bt_features = array(
 				</div>
 			</div>
 
-			<div class="bt-explorer" data-bt-explorer aria-label="Animated example: the Infometry connector scans a Google Cloud Bigtable table by row key, reads cells from two column families and sends them to Informatica IDMC">
-				<div class="bt-x-top" aria-hidden="true">
-					<span class="bt-x-logo"><?php $pgi( $bt ); ?></span>
+			<div class="bt-con" data-bt-con>
+				<header class="bt-con-head">
+					<span class="bt-con-logo" aria-hidden="true"><?php $pgi( $bt ); ?></span>
 					<div><b>customer_events</b><small>instance prod-analytics · us-central1</small></div>
-					<span class="bt-x-nodes"><i></i><i></i><i></i>3 nodes</span>
+					<span class="bt-con-nodes" aria-hidden="true"><i></i><i></i><i></i>3 nodes</span>
+				</header>
+				<div class="bt-ops" role="group" aria-label="Try an operation">
+					<button type="button" class="is-on" data-bt-op="read" aria-pressed="true"><svg aria-hidden="true"><use href="#pg-search"/></svg>Read</button>
+					<button type="button" data-bt-op="insert" aria-pressed="false"><svg aria-hidden="true"><use href="#igs-plus"/></svg>Insert</button>
+					<button type="button" data-bt-op="delete" aria-pressed="false"><svg aria-hidden="true"><use href="#pg-trash"/></svg>Delete</button>
 				</div>
-				<div class="bt-x-scan x-mono" aria-hidden="true"><span>SCAN</span> prefix <b>user#</b> · limit 6 <em data-bt-status>reading…</em></div>
-				<div class="bt-x-table" aria-hidden="true">
-					<div class="bt-x-fam"><span></span><span class="is-a">cf: profile</span><span class="is-b">cf: metrics</span></div>
-					<div class="bt-x-row is-head"><span>row key ↓ sorted</span><span>name</span><span>country</span><span>clicks</span><span>spend</span></div>
-					<?php foreach ( $bt_rows as $i => $row ) : ?>
-						<div class="bt-x-row" data-bt-row>
-							<span class="x-mono"><?php echo esc_html( $row[0] ); ?></span>
-							<span><?php echo esc_html( $row[1] ); ?></span>
-							<span><?php echo esc_html( $row[2] ); ?></span>
-							<span><?php echo esc_html( $row[3] ); ?><?php if ( 0 === $i ) : ?><i class="bt-x-ver" title="3 versions">3</i><?php endif; ?></span>
-							<span><?php echo esc_html( $row[4] ); ?></span>
+				<div class="bt-cmd x-mono" aria-hidden="true"><span>$</span><b data-bt-cmd>read row <em>user#1042#20261121</em></b><i data-bt-res>1 row · 4 ms</i></div>
+				<div class="bt-tbl" aria-hidden="true">
+					<div class="bt-tr is-fam"><span></span><span class="is-a">cf: profile</span><span class="is-b">cf: metrics</span></div>
+					<div class="bt-tr is-head"><span>row key ↓</span><span>name</span><span>country</span><span>clicks</span><span>spend</span></div>
+					<div class="bt-tbody" data-bt-body>
+						<?php foreach ( $bt_rows as $row ) : ?>
+							<div class="bt-tr" data-bt-key="<?php echo esc_attr( $row[0] ); ?>">
+								<span class="x-mono"><?php echo esc_html( $row[0] ); ?></span><span><?php echo esc_html( $row[1] ); ?></span><span><?php echo esc_html( $row[2] ); ?></span><span><?php echo esc_html( $row[3] ); ?></span><span><?php echo esc_html( $row[4] ); ?></span>
+							</div>
+						<?php endforeach; ?>
+						<div class="bt-tr is-new" data-bt-key="user#6031#20261123">
+							<span class="x-mono">user#6031#20261123</span><span>Sofia Rossi</span><span>IT</span><span>904</span><span>$275.20</span>
 						</div>
-					<?php endforeach; ?>
-					<div class="bt-x-more">… billions more rows</div>
+					</div>
+					<div class="bt-more">… billions more rows</div>
 				</div>
-				<div class="bt-versions" aria-hidden="true">
-					<b>metrics:clicks</b>
-					<span class="is-now"><em>t3</em>1,317<small>now</small></span>
-					<span><em>t2</em>1,284<small>−1 day</small></span>
-					<span><em>t1</em>1,190<small>−2 days</small></span>
-				</div>
-				<div class="bt-x-out" aria-hidden="true">
-					<span class="bt-x-chip"><?php $pgi( $idmc ); ?>Informatica IDMC</span>
-					<span class="bt-x-flow"><i></i></span>
-					<span class="bt-x-chip"><?php $pgi( $e . 'snowflake.png' ); ?>Snowflake</span>
-					<span class="bt-x-chip"><?php $pgi( $e . 'oracle.png' ); ?>Oracle</span>
-				</div>
+				<footer class="bt-con-out" aria-hidden="true">
+					<span class="bt-chip"><?php $pgi( $bt ); ?>Bigtable</span>
+					<span class="bt-wire"><i></i></span>
+					<span class="bt-chip is-idmc"><?php $pgi( $idmc ); ?>Informatica IDMC</span>
+					<span class="bt-wire"><i></i></span>
+					<span class="bt-chip"><?php $pgi( $e . 'snowflake.png' ); ?>Snowflake</span>
+				</footer>
 			</div>
 		</div>
 	</section>
 
-	<!-- How Bigtable works: one row, exploded -->
+	<!-- How Bigtable works: four notes that light up the matching part of a live table map -->
 	<section class="x-sec bt-works" aria-labelledby="bt-works-title">
-		<div class="igs-shell x-grid2">
-			<div class="x-copy" data-igs-reveal>
+		<div class="igs-shell">
+			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Wide-column storage</span>
 				<h2 id="bt-works-title">How Google Cloud <em>Bigtable</em> Works</h2>
 				<p>Google Cloud Bigtable is a highly scalable, sparsely populated table designed to handle billions of rows and thousands of columns, making it ideal for storing terabytes to petabytes of data. It operates as a distributed, persistent, multidimensional sorted map, widely used for large-scale analytics and operational workloads.</p>
-				<ol class="bt-notes">
-					<li><b>1</b><p>Google Cloud Bigtable structures data in massively scalable tables, functioning as a sorted key/value map.</p></li>
-					<li><b>2</b><p>Each table consists of rows representing individual entities and columns storing corresponding values.</p></li>
-					<li><b>3</b><p>Rows are indexed using a unique row key, while related columns are grouped into column families.</p></li>
-					<li><b>4</b><p>Each column is uniquely identified by a combination of the column family and a column qualifier.</p></li>
-				</ol>
 			</div>
-			<figure class="bt-anatomy" data-igs-reveal aria-label="Anatomy of a Bigtable table: a sorted map of row keys to column families, column qualifiers and cells">
-				<figcaption><span class="x-mono">table</span> customer_events <small>sorted key/value map</small><i>1</i></figcaption>
-				<div class="bt-an-row">
-					<div class="bt-an-key"><small>row keys · sorted</small><ul class="x-mono"><li>user#0981#20261121</li><li>user#1042#20261120</li><li class="is-hit">user#1042#20261121</li><li>user#2219#20261121</li><li>user#3307#20261121</li><li>user#4410#20261122</li></ul><span class="bt-an-get"><svg><use href="#pg-search"/></svg>lookup by row key</span><i>3</i></div>
-					<div class="bt-an-fams">
-						<div class="bt-an-fam is-a">
-							<header><span>column family</span><b>profile</b></header>
-							<div><code>profile:<b>name</b></code><span>Emily Carter</span></div>
-							<div><code>profile:<b>country</b></code><span>US</span></div>
-						</div>
-						<div class="bt-an-fam is-b">
-							<header><span>column family</span><b>metrics</b><i>4</i></header>
-							<div><code>metrics:<b>clicks</b></code><span>1,317</span></div>
-							<div><code>metrics:<b>spend</b></code><span>$428.10</span></div>
-						</div>
+			<div class="bt-works-grid" data-bt-works>
+				<ol class="bt-steps" data-igs-reveal>
+					<?php foreach ( $bt_steps as $i => $step ) : ?>
+						<li<?php echo 0 === $i ? ' class="is-on"' : ''; ?>>
+							<button type="button" data-bt-step="<?php echo (int) $i + 1; ?>" aria-pressed="<?php echo 0 === $i ? 'true' : 'false'; ?>">
+								<b><?php echo (int) $i + 1; ?></b>
+								<span><?php echo esc_html( $step ); ?></span>
+								<i class="bt-step-bar" aria-hidden="true"></i>
+							</button>
+						</li>
+					<?php endforeach; ?>
+				</ol>
+				<figure class="bt-map" data-bt-map data-on="1" data-igs-reveal aria-label="Anatomy of a Bigtable table: sorted row keys, rows, column families and column qualifiers">
+					<figcaption><span class="x-mono">table</span><b>customer_events</b><small>sorted key/value map</small></figcaption>
+					<div class="bt-map-grid">
+						<div class="bt-mr is-fam"><span class="bt-mk"></span><span class="bt-mf is-a"><small>family</small>profile</span><span class="bt-mf is-b"><small>family</small>metrics</span></div>
+						<div class="bt-mr is-qual"><span class="bt-mk">row key</span><span class="bt-mq">profile:<b>name</b></span><span class="bt-mq">profile:<b>country</b></span><span class="bt-mq">metrics:<b>clicks</b></span><span class="bt-mq">metrics:<b>spend</b></span></div>
+						<?php foreach ( $bt_map_rows as $r => $row ) : ?>
+							<div class="bt-mr is-row<?php echo 1 === $r ? ' is-hit' : ''; ?>"><span class="bt-mk x-mono"><?php echo esc_html( $row[0] ); ?></span><span><?php echo esc_html( $row[1] ); ?></span><span><?php echo esc_html( $row[2] ); ?></span><span><?php echo esc_html( $row[3] ); ?></span><span><?php echo esc_html( $row[4] ); ?></span></div>
+						<?php endforeach; ?>
 					</div>
-				</div>
-				<div class="bt-an-rows"><span>row = one entity</span><i>2</i><em class="x-mono">user#1042#20261120</em><em class="x-mono">user#2219#20261121</em><em class="x-mono">user#3307#20261121</em></div>
-			</figure>
+					<div class="bt-map-tags" aria-hidden="true">
+						<span data-tag="1"><i>1</i>sorted key/value map</span>
+						<span data-tag="2"><i>2</i>row = one entity</span>
+						<span data-tag="3"><i>3</i>lookup by row key</span>
+						<span data-tag="4"><i>4</i>family : qualifier</span>
+					</div>
+				</figure>
+			</div>
 		</div>
 	</section>
 
-	<!-- The connector: scale meter + capabilities -->
+	<!-- The connector: scale counters + capability rows -->
 	<section class="x-sec x-dark bt-conn" aria-labelledby="bt-conn-title">
 		<div class="igs-shell">
 			<div class="igs-head is-light" data-igs-reveal>
@@ -305,22 +325,24 @@ $bt_features = array(
 				<h2 id="bt-conn-title">Informatica Google BigTable Connector</h2>
 			</div>
 			<div class="bt-conn-grid">
-				<div class="bt-scale" data-igs-reveal aria-hidden="true">
-					<div class="bt-scale-dim"><b>10<sup>9</sup></b><span>rows</span></div>
-					<i>×</i>
-					<div class="bt-scale-dim"><b>10<sup>3</sup></b><span>columns</span></div>
-					<div class="bt-scale-bars"><?php for ( $k = 0; $k < 28; $k++ ) : ?><i style="--d:<?php echo (int) ( $k * 70 ); ?>ms;--h:<?php echo (int) ( 30 + ( ( $k * 37 ) % 70 ) ); ?>%"></i><?php endfor; ?></div>
+				<div class="bt-scale" data-igs-reveal data-bt-scale aria-hidden="true">
+					<div class="bt-scale-nums">
+						<div><b data-bt-count="1000000000">1,000,000,000+</b><span>rows</span></div>
+						<i>×</i>
+						<div><b data-bt-count="1000">1,000+</b><span>columns</span></div>
+					</div>
+					<div class="bt-tablets"><?php for ( $k = 0; $k < 96; $k++ ) : ?><i style="--d:<?php echo (int) ( ( ( $k % 12 ) + intdiv( $k, 12 ) ) * 90 ); ?>ms"></i><?php endfor; ?></div>
 					<small>terabytes → petabytes · without performance loss</small>
 				</div>
-				<ul class="bt-caps" data-igs-reveal>
+				<ul class="bt-caps">
 					<?php foreach ( $bt_connector as $i => $line ) : ?>
-						<li><span class="x-mono"><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><?php echo esc_html( $line ); ?></li>
+						<li data-igs-reveal style="--i:<?php echo (int) $i; ?>"><span class="bt-cap-ic"><svg><use href="#<?php echo esc_attr( $bt_conn_icons[ $i ] ); ?>"/></svg></span><code class="x-mono">cap#<?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></code><p><?php echo esc_html( $line ); ?></p></li>
 					<?php endforeach; ?>
 				</ul>
 			</div>
-			<p class="bt-ai" data-igs-reveal><svg><use href="#igs-bolt"/></svg><span>With Agentic AI-enabled intelligence, Bigtable integrations powered by Infometry go beyond data pipelines — enabling adaptive ETL, smart query optimization, and automated data-driven decisioning for enterprises.</span></p>
+			<p class="bt-ai" data-igs-reveal><span class="bt-ai-ic"><svg><use href="#igs-bolt"/></svg></span><span>With Agentic AI-enabled intelligence, Bigtable integrations powered by Infometry go beyond data pipelines — enabling adaptive ETL, smart query optimization, and automated data-driven decisioning for enterprises.</span></p>
 			<div class="bt-links" data-igs-reveal>
-				<a href="#freetrial"><svg><use href="#igs-arrow"/></svg>Free Trial</a>
+				<a class="is-main" href="#freetrial"><svg><use href="#igs-arrow"/></svg>Free Trial</a>
 				<a href="<?php echo esc_url( $guide_url ); ?>" target="_blank" rel="noopener"><svg><use href="#igs-down"/></svg>Download User Guide</a>
 				<a href="<?php echo esc_url( $marketplace_url ); ?>" target="_blank" rel="noopener"><svg><use href="#igs-out"/></svg>Informatica Marketplace</a>
 				<a href="<?php echo esc_url( $g2_url ); ?>" target="_blank" rel="noopener"><svg><use href="#igs-star"/></svg>G2 Product Reviews</a>
@@ -328,23 +350,23 @@ $bt_features = array(
 		</div>
 	</section>
 
-	<!-- How to use: a horizontal track -->
+	<!-- How to use: four connected cards with a travelling pulse -->
 	<section class="x-sec bt-how" aria-labelledby="bt-how-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Get started</span>
 				<h2 id="bt-how-title">How Can You Use Our Connector</h2>
 			</div>
-			<ol class="bt-track" data-igs-reveal>
-				<li><span class="bt-node"><svg><use href="#pg-search"/></svg></span><em>Marketplace</em><p>Go to <a href="<?php echo esc_url( $marketplace_url ); ?>" target="_blank" rel="noopener">Informatica Marketplace</a>, search for Infometry’s Connector for Informatica, and click on the Start Free Trial button.</p></li>
-				<li><span class="bt-node"><svg><use href="#igs-chat"/></svg></span><em>Provisioning</em><p>For paid or subscription licenses, contact us and we’ll help with provisioning.</p></li>
-				<li><span class="bt-node"><?php $pgi( $idmc ); ?></span><em>IDMC</em><p>Enable it directly from IDMC (formerly IICS) and reach out to us for license activation.</p></li>
-				<li><span class="bt-node"><svg><use href="#igs-key"/></svg></span><em>License</em><p>Two licensing options available: Trial license (30 days) &amp; Paid subscription license</p><span class="bt-lic"><b>30-day trial</b><b>Paid subscription</b></span></li>
+			<ol class="bt-path4" data-igs-reveal>
+				<li><span class="bt-p-num">01</span><span class="bt-p-ic"><svg><use href="#pg-search"/></svg></span><em>Marketplace</em><p>Go to <a href="<?php echo esc_url( $marketplace_url ); ?>" target="_blank" rel="noopener">Informatica Marketplace</a>, search for Infometry’s Connector for Informatica, and click on the Start Free Trial button.</p></li>
+				<li><span class="bt-p-num">02</span><span class="bt-p-ic"><svg><use href="#igs-chat"/></svg></span><em>Provisioning</em><p>For paid or subscription licenses, contact us and we’ll help with provisioning.</p></li>
+				<li><span class="bt-p-num">03</span><span class="bt-p-ic is-img"><?php $pgi( $idmc ); ?></span><em>IDMC</em><p>Enable it directly from IDMC (formerly IICS) and reach out to us for license activation.</p></li>
+				<li><span class="bt-p-num">04</span><span class="bt-p-ic"><svg><use href="#igs-key"/></svg></span><em>License</em><p>Two licensing options available: Trial license (30 days) &amp; Paid subscription license</p><span class="bt-lic"><b>30-day trial</b><b>Paid subscription</b></span></li>
 			</ol>
 		</div>
 	</section>
 
-	<!-- Features: tiles coloured like column families -->
+	<!-- Features: pick a feature, the stage shows it working -->
 	<section class="x-sec x-soft bt-feat" aria-labelledby="bt-feat-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
@@ -352,37 +374,42 @@ $bt_features = array(
 				<h2 id="bt-feat-title">Features of Google BigTable Connector</h2>
 				<p>Infometry’s Google Connectors are 100% Informatica Certified and provide native interfaces. Our Connectors enable seamless integration and real-time Data Analytics. Infometry’s Google Connector for Informatica enables easy application integration, data extraction for downstream applications, and ETL for Enterprise Data Warehouse.</p>
 			</div>
-			<div class="bt-cells">
-				<?php foreach ( $bt_features as $i => $f ) : ?>
-					<article class="bt-cell <?php echo esc_attr( $f[2] ); ?>" data-igs-reveal>
-						<div class="bt-cell-viz is-<?php echo esc_attr( $f[4] ); ?>" aria-hidden="true">
-							<code class="x-mono"><?php echo esc_html( 'is-a' === $f[2] ? 'connector:' : 'analytics:' ); ?><b><?php echo esc_html( sprintf( 'f%02d', $i + 1 ) ); ?></b></code>
-							<?php if ( 'cert' === $f[4] ) : ?>
-								<div class="bt-v-cert"><span><?php $pgi( $idmc ); ?></span><b><svg><use href="#igs-check"/></svg>100% Informatica Certified</b></div>
-							<?php elseif ( 'spark' === $f[4] ) : ?>
-								<div class="bt-v-spark"><svg viewBox="0 0 200 56" preserveAspectRatio="none"><path class="is-area" d="M0 48 L25 40 L50 44 L75 28 L100 32 L125 18 L150 22 L175 8 L200 12 L200 56 L0 56 Z"/><path class="is-line" d="M0 48 L25 40 L50 44 L75 28 L100 32 L125 18 L150 22 L175 8 L200 12"/></svg><span><i></i>live</span></div>
-							<?php elseif ( 'grid' === $f[4] ) : ?>
-								<div class="bt-v-grid"><?php for ( $g = 0; $g < 24; $g++ ) : ?><i></i><?php endfor; ?></div>
-							<?php elseif ( 'ops' === $f[4] ) : ?>
-								<div class="bt-v-ops"><b>READ</b><b>INSERT</b><b>DELETE</b></div>
-							<?php elseif ( 'sync' === $f[4] ) : ?>
-								<div class="bt-v-sync"><span><?php $pgi( $bt ); ?></span><em><i></i><i></i><i></i></em><span><?php $pgi( $idmc ); ?></span><em class="is-back"><i></i><i></i><i></i></em><span class="is-db"><svg><use href="#igs-db"/></svg></span></div>
-							<?php else : ?>
-								<div class="bt-v-apps"><span><?php $pgi( $e . 'oracle.png' ); ?>Oracle</span><span><svg><use href="#igs-db"/></svg>MySQL</span><span><svg><use href="#igs-chart"/></svg>BigQuery</span></div>
-							<?php endif; ?>
-						</div>
-						<div class="bt-cell-body">
-							<span class="bt-cell-ic"><svg><use href="#<?php echo esc_attr( $f[0] ); ?>"/></svg></span>
-							<h3><?php echo esc_html( $f[3] ); ?></h3>
-							<p><?php echo esc_html( $f[1] ); ?></p>
-						</div>
-					</article>
-				<?php endforeach; ?>
-				<article class="bt-cell is-ai" data-igs-reveal>
-					<header><code class="x-mono">agentic:<b>ai</b></code><span><svg><use href="#igs-bolt"/></svg></span></header>
-					<p><b>Agentic AI Advantage</b> – Adaptive, self-optimizing pipelines that intelligently manage queries, automate workflows, and improve decision-making from Bigtable datasets.</p>
-				</article>
+			<div class="bt-fx" data-bt-fx data-on="cert" data-igs-reveal>
+				<ul class="bt-fx-list">
+					<?php foreach ( $bt_features as $i => $f ) : ?>
+						<li class="bt-fx-item<?php echo 0 === $i ? ' is-on' : ''; ?>" data-bt-fx-pick="<?php echo esc_attr( $f[3] ); ?>" tabindex="0">
+							<span class="bt-fx-ic"><svg><use href="#<?php echo esc_attr( $f[0] ); ?>"/></svg></span>
+							<div class="bt-fx-txt"><h3><?php echo esc_html( $f[2] ); ?></h3><p><?php echo esc_html( $f[1] ); ?></p></div>
+							<i class="bt-fx-bar" aria-hidden="true"></i>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<div class="bt-fx-stage" aria-hidden="true">
+					<span class="bt-fx-glow"></span>
+					<div class="bt-fx-pane" data-pane="cert">
+						<div class="bt-v-cert"><span class="bt-v-ring"></span><span class="bt-v-ring is-2"></span><span class="bt-v-logo"><?php $pgi( $idmc ); ?></span><b><svg><use href="#igs-check"/></svg>100% Informatica Certified</b></div>
+					</div>
+					<div class="bt-fx-pane" data-pane="spark">
+						<div class="bt-v-spark"><svg viewBox="0 0 320 140" preserveAspectRatio="none"><defs><linearGradient id="bt-sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".5"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs><path class="is-area" d="M0 118 L40 98 L80 106 L120 70 L160 80 L200 46 L240 56 L280 22 L320 30 L320 140 L0 140 Z"/><path class="is-line" d="M0 118 L40 98 L80 106 L120 70 L160 80 L200 46 L240 56 L280 22 L320 30"/></svg><span class="bt-v-live"><i></i>live</span><span class="bt-v-kpi"><b>12.4k</b>reads / sec</span></div>
+					</div>
+					<div class="bt-fx-pane" data-pane="grid">
+						<div class="bt-v-grid"><header><span class="is-a">profile</span><span class="is-b">metrics</span></header><?php for ( $g = 0; $g < 30; $g++ ) : ?><i class="<?php echo ( $g % 6 ) < 3 ? 'is-a' : 'is-b'; ?>" style="--d:<?php echo (int) ( $g * 60 ); ?>ms"></i><?php endfor; ?></div>
+					</div>
+					<div class="bt-fx-pane" data-pane="ops">
+						<div class="bt-v-ops"><span class="is-r"><b>READ</b><em>user#1042</em></span><span class="is-i"><b>INSERT</b><em>user#6031</em></span><span class="is-d"><b>DELETE</b><em>user#2219</em></span></div>
+					</div>
+					<div class="bt-fx-pane" data-pane="sync">
+						<div class="bt-v-sync"><span><?php $pgi( $bt ); ?></span><em><i></i><i></i><i></i></em><span class="is-mid"><?php $pgi( $idmc ); ?></span><em><i></i><i></i><i></i></em><span class="is-db"><svg><use href="#igs-db"/></svg></span></div>
+					</div>
+					<div class="bt-fx-pane" data-pane="apps">
+						<div class="bt-v-apps"><span class="bt-v-hub"><?php $pgi( $bt ); ?></span><span class="bt-v-orbit"><b class="is-1"><?php $pgi( $e . 'oracle.png' ); ?></b><b class="is-2"><svg><use href="#igs-db"/></svg></b><b class="is-3"><svg><use href="#igs-chart"/></svg></b></span><small>Oracle · MySQL · BigQuery</small></div>
+					</div>
+				</div>
 			</div>
+			<article class="bt-ai-card" data-igs-reveal>
+				<span class="bt-ai-ic"><svg><use href="#igs-bolt"/></svg></span>
+				<p><b>Agentic AI Advantage</b> – Adaptive, self-optimizing pipelines that intelligently manage queries, automate workflows, and improve decision-making from Bigtable datasets.</p>
+			</article>
 		</div>
 	</section>
 
@@ -393,11 +420,11 @@ $bt_features = array(
 				<span class="igs-kicker">See it in action</span>
 				<h2 id="bt-video-title">Learn About Google BigTable Connector</h2>
 				<p>A walkthrough of reading, inserting and deleting Bigtable data from Informatica IDMC.</p>
-				<p><a class="igs-btn igs-btn-primary" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Contact us <svg><use href="#igs-arrow"/></svg></a></p>
+				<p><a class="igs-btn igs-btn-primary bt-video-btn" href="<?php echo esc_url( home_url( '/contact-us/' ) ); ?>">Contact us <svg><use href="#igs-arrow"/></svg></a></p>
 			</div>
 			<a class="bt-player" href="https://www.youtube.com/watch?v=9nnH7rYPX80" target="_blank" rel="noopener" data-igs-video="9nnH7rYPX80" data-igs-reveal>
-				<span class="bt-player-grid" aria-hidden="true"><?php for ( $k = 0; $k < 40; $k++ ) : ?><i></i><?php endfor; ?></span>
-				<span class="bt-player-logos" aria-hidden="true"><span><?php $pgi( $bt ); ?></span><span><?php $pgi( $idmc ); ?></span></span>
+				<span class="bt-player-grid" aria-hidden="true"><?php for ( $k = 0; $k < 48; $k++ ) : ?><i style="--d:<?php echo (int) ( ( ( $k % 8 ) + intdiv( $k, 8 ) ) * 120 ); ?>ms"></i><?php endfor; ?></span>
+				<span class="bt-player-logos" aria-hidden="true"><span><?php $pgi( $bt ); ?></span><i></i><span><?php $pgi( $idmc ); ?></span></span>
 				<span class="bt-player-play" aria-hidden="true"><svg><use href="#igs-play"/></svg></span>
 				<span class="bt-player-cap"><em>Video</em><b>Infometry’s Google BigTable Connector for Informatica</b></span>
 			</a>
@@ -410,18 +437,18 @@ $bt_features = array(
 		</div>
 	</section>
 
-	<!-- Use cases: data paths -->
+	<!-- Use cases: four cards, each with its own data path -->
 	<section class="x-sec x-dark bt-uses" aria-labelledby="bt-uses-title">
 		<div class="igs-shell">
 			<div class="igs-head is-light" data-igs-reveal>
 				<span class="igs-kicker">Use cases</span>
 				<h2 id="bt-uses-title">Popular Use Cases</h2>
 			</div>
-			<ol class="bt-paths">
-				<li data-igs-reveal><b class="x-mono">01</b><p>Consolidating massive operational datasets into Data Warehouses and Data Lakes.</p><span class="bt-path" aria-hidden="true"><i><?php $pgi( $bt ); ?></i><em></em><i><?php $pgi( $e . 'snowflake.png' ); ?></i><i><?php $pgi( $e . 'databricks.png' ); ?></i></span></li>
-				<li data-igs-reveal><b class="x-mono">02</b><p>Running real-time analytics on petabyte-scale Bigtable datasets.</p><span class="bt-path" aria-hidden="true"><i><?php $pgi( $bt ); ?></i><em></em><i><svg><use href="#igs-chart"/></svg></i></span></li>
-				<li data-igs-reveal><b class="x-mono">03</b><p>Integrating Bigtable with cloud and on-prem applications for continuous data sync.</p><span class="bt-path" aria-hidden="true"><i><?php $pgi( $e . 'salesforce.png' ); ?></i><em class="is-both"></em><i><?php $pgi( $bt ); ?></i></span></li>
-				<li data-igs-reveal><b class="x-mono">04</b><p>Using Agentic AI-powered pipelines to optimize queries, detect anomalies, and drive predictive insights.</p><span class="bt-path" aria-hidden="true"><i><?php $pgi( $bt ); ?></i><em></em><i><svg><use href="#igs-bolt"/></svg></i></span></li>
+			<ol class="bt-use-grid">
+				<li data-igs-reveal><span class="bt-flow" aria-hidden="true"><i><?php $pgi( $bt ); ?></i><em></em><i><?php $pgi( $e . 'snowflake.png' ); ?></i><i><?php $pgi( $e . 'databricks.png' ); ?></i></span><b class="x-mono">01</b><p>Consolidating massive operational datasets into Data Warehouses and Data Lakes.</p></li>
+				<li data-igs-reveal><span class="bt-flow" aria-hidden="true"><i><?php $pgi( $bt ); ?></i><em></em><i class="is-ic"><svg><use href="#igs-chart"/></svg></i></span><b class="x-mono">02</b><p>Running real-time analytics on petabyte-scale Bigtable datasets.</p></li>
+				<li data-igs-reveal><span class="bt-flow" aria-hidden="true"><i><?php $pgi( $e . 'salesforce.png' ); ?></i><em class="is-both"></em><i><?php $pgi( $bt ); ?></i></span><b class="x-mono">03</b><p>Integrating Bigtable with cloud and on-prem applications for continuous data sync.</p></li>
+				<li data-igs-reveal><span class="bt-flow" aria-hidden="true"><i><?php $pgi( $bt ); ?></i><em></em><i class="is-ic"><svg><use href="#igs-bolt"/></svg></i></span><b class="x-mono">04</b><p>Using Agentic AI-powered pipelines to optimize queries, detect anomalies, and drive predictive insights.</p></li>
 			</ol>
 			<p class="bt-uses-note" data-igs-reveal>Infometry’s Google Bigtable Connector for Informatica ensures fast, reliable, and intelligent data integration, making it the perfect choice for enterprises building scalable, AI-driven data platforms.</p>
 		</div>
@@ -458,7 +485,7 @@ $bt_features = array(
 	</section>
 
 	<!-- Other products -->
-	<section class="igs-section igs-related" aria-labelledby="pg-related-title">
+	<section class="igs-section igs-related bt-related" aria-labelledby="pg-related-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
 				<span class="igs-kicker">Explore more</span>
@@ -469,6 +496,7 @@ $bt_features = array(
 					<a class="igs-related-card" href="<?php echo esc_url( home_url( $card[0] ) ); ?>" data-igs-reveal>
 						<span><?php $pgi( $card[1], '', 'igs-pipe-generic' ); ?></span>
 						<div><h3><?php echo esc_html( $card[2] ); ?></h3><p><?php echo esc_html( $card[3] ); ?></p><em>Read more <svg><use href="#igs-arrow"/></svg></em></div>
+						<i class="bt-rel-go" aria-hidden="true"><svg><use href="#igs-arrow"/></svg></i>
 					</a>
 				<?php endforeach; ?>
 			</div>

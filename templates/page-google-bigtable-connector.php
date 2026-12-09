@@ -271,7 +271,7 @@ $bt_map_rows = array(
 					<span class="bt-wire"><i></i></span>
 					<span class="bt-chip is-idmc"><?php $pgi( $idmc ); ?>Informatica IDMC</span>
 					<span class="bt-wire"><i></i></span>
-					<span class="bt-chip"><?php $pgi( $e . 'snowflake.png' ); ?>Snowflake</span>
+					<span class="bt-chip is-any"><span class="bt-stack"><?php $pgi( $e . 'snowflake.png' ); ?><?php $pgi( $e . 'salesforce.png' ); ?><?php $pgi( $e . 'oracle.png' ); ?></span><b>350+</b> apps</span>
 				</footer>
 			</div>
 		</div>

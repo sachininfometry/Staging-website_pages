@@ -138,6 +138,11 @@ body.infometry-google-bigtable-page #Content { padding: 0 !important; }
 .bt-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 7px; border: 1px solid rgba(96, 165, 250, .3); border-radius: 12px; background: rgba(11, 31, 77, .9); font-size: 13px; font-weight: 700; white-space: nowrap; }
 .bt-chip img { width: 24px; height: 24px; padding: 3px; border-radius: 7px; background: #fff; object-fit: contain; }
 .bt-chip.is-idmc { border-color: rgba(56, 189, 248, .7); background: linear-gradient(135deg, #0b6fd8, #1f4fbf); }
+.bt-chip.is-any { gap: 9px; padding-left: 9px; border-style: dashed; border-color: rgba(56, 189, 248, .7); }
+.bt-chip.is-any b { color: #7dd3fc; font-weight: 800; }
+.bt-stack { display: flex; }
+.bt-stack img { width: 24px; height: 24px; border: 2px solid #0b1f4d; border-radius: 50%; }
+.bt-stack img + img { margin-left: -8px; }
 .bt-wire { position: relative; flex: 1; height: 2px; min-width: 20px; background: repeating-linear-gradient(90deg, rgba(125, 211, 252, .7) 0 5px, transparent 5px 10px); }
 .bt-wire i { position: absolute; top: -4px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation: bt-run 1.8s linear infinite; }
 .bt-wire + .bt-chip + .bt-wire i { animation-delay: .9s; }
@@ -425,6 +430,8 @@ body.infometry-google-bigtable-page #Content { padding: 0 !important; }
   .bt-con-head small, .bt-con-nodes { display: none; }
   .bt-chip { padding-right: 9px; font-size: 0; gap: 0; }
   .bt-chip img { width: 28px; height: 28px; }
+  .bt-chip.is-any { gap: 6px; font-size: 12px; }
+  .bt-chip.is-any .bt-stack img { width: 22px; height: 22px; }
   .bt-path4 { grid-template-columns: minmax(0, 1fr); }
   .bt-scale { padding: 26px 18px; }
   .bt-scale-nums { flex-direction: column; gap: 10px; }

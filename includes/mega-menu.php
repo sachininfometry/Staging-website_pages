@@ -258,7 +258,13 @@ function infometry_ct_megamenu_default_desc( $url ) {
 function infometry_ct_megamenu_icon_html( $item ) {
 	$icon = infometry_ct_megamenu_icon( $item['url'], $item['title'] );
 	if ( 0 === strpos( $icon, 'img:' ) ) {
-		return '<span class="imm-ic"><img src="' . esc_url( INFOMETRY_CT_URL . 'assets/images/' . substr( $icon, 4 ) ) . '" alt="" loading="lazy" decoding="async"></span>';
+		$file = substr( $icon, 4 );
+		// Every tile is blue, so use the white version of the logo when there is one.
+		$white = 'menu/white/' . basename( $file );
+		if ( is_readable( INFOMETRY_CT_PATH . 'assets/images/' . $white ) ) {
+			return '<span class="imm-ic is-white"><img src="' . esc_url( INFOMETRY_CT_URL . 'assets/images/' . $white ) . '" alt="" loading="lazy" decoding="async"></span>';
+		}
+		return '<span class="imm-ic"><img src="' . esc_url( INFOMETRY_CT_URL . 'assets/images/' . $file ) . '" alt="" loading="lazy" decoding="async"></span>';
 	}
 	return '<span class="imm-ic is-line"><svg aria-hidden="true"><use href="#imm-' . esc_attr( substr( $icon, 3 ) ) . '"/></svg></span>';
 }

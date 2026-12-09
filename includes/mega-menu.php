@@ -14,7 +14,7 @@
  *    short line; when it is empty a built-in line for known pages is used, else nothing;
  *  - an icon or logo picked from the link (product logos for known pages, otherwise a line icon).
  *
- * Enabled on the Cloudways staging host; filter `infometry_ct_megamenu_enabled` to turn it on elsewhere.
+ * Enabled on the Cloudways staging host and on www.infometry.net; filter `infometry_ct_megamenu_enabled` to change that.
  *
  * @package Infometry_Custom_Templates
  */
@@ -25,7 +25,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /** Whether the mega menu runs on this request. */
 function infometry_ct_megamenu_enabled() {
-	$on = function_exists( 'infometry_ct_is_cloudways_staging_host' ) && infometry_ct_is_cloudways_staging_host();
+	$host = isset( $_SERVER['HTTP_HOST'] ) ? strtolower( preg_replace( '/:\d+$/', '', sanitize_text_field( wp_unslash( $_SERVER['HTTP_HOST'] ) ) ) ) : '';
+	$on   = in_array( $host, array( 'infometry.net', 'www.infometry.net' ), true )
+		|| ( function_exists( 'infometry_ct_is_cloudways_staging_host' ) && infometry_ct_is_cloudways_staging_host() );
 	return (bool) apply_filters( 'infometry_ct_megamenu_enabled', $on && ! is_admin() );
 }
 

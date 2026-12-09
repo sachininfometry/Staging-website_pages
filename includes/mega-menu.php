@@ -103,7 +103,7 @@ function infometry_ct_megamenu_icon( $url, $title ) {
 		'hubspot'                      => 'img:google-sheets/eco-hubspot.png',
 		'snowflake-native-apps'        => 'img:snowflake-product-mark.png',
 		'netsuite-to-snowflake'        => 'img:google-sheets/eco-netsuite.png',
-		'marketo'                      => 'ic:funnel',
+		'marketo'                      => 'img:menu/marketo-mark.svg',
 		'sales-analytics'              => 'ic:chart',
 		'finance-analytics'            => 'ic:coin',
 		'prebuilt-finance'             => 'ic:coin',

@@ -189,3 +189,12 @@ body.infometry-google-ads-page #Content { padding: 0 !important; }
 @media (prefers-reduced-motion: reduce) {
   .gac-page *, .gac-page *::before, .gac-page *::after { animation: none !important; transition: none !important; }
 }
+
+/* Phones and tablets: heading and text, then the video, then the Free Trial button. Desktop is unchanged. */
+@media (max-width: 1100px) {
+  .gac-video-grid { gap: 0; }
+  .gac-video-copy { display: contents; }
+  .gac-video-copy > .igs-kicker, .gac-video-copy > .igs-btn { justify-self: start; }
+  .gac-video { margin-bottom: 28px; }
+  .gac-video-copy > .igs-btn { order: 1; }
+}

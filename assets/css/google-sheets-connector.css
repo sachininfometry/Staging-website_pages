@@ -819,3 +819,13 @@ body.infometry-google-drive-page #Content { padding: 0 !important; }
 @media (max-width: 900px) {
   .igs-fl-grid, .igs-fl-tech { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Phones and tablets: the FAQ questions come first, then the "Still have questions?" box with Contact Us.
+   The side column dissolves into the stacked grid so its box can follow the list. Desktop is unchanged. */
+@media (max-width: 900px) {
+  .igs-faq-shell { gap: 0; }
+  .igs-faq-side { display: contents; }
+  .igs-faq-side > .igs-kicker { justify-self: start; }
+  .igs-faq-list { margin-top: 28px; }
+  .igs-faq-help { order: 1; }
+}

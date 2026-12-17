@@ -205,29 +205,57 @@ body.infometry-netsuite-snowflake-page #Content { padding: 0 !important; }
 
 /* Architecture */
 .ns-arch { background: #fff; }
-.ns-arch-map { display: grid; grid-template-columns: 180px 160px minmax(0, 1fr); align-items: center; gap: 0; padding: 34px; border: 1px solid #dbe6f2; border-radius: 28px; background: radial-gradient(circle at 0 0, rgba(41, 181, 232, .08), transparent 40%), #fbfdff; }
-.ns-a-src { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 14px; border-radius: 20px; background: #0a1a33; color: #fff; text-align: center; }
-.ns-a-src span { display: grid; width: 60px; height: 60px; place-items: center; border-radius: 16px; background: #fff; }
-.ns-a-src img { width: 36px; }
-.ns-a-src b { font-size: 17px; }
-.ns-a-src small { color: #8fb0cc; font-size: 12.5px; font-weight: 700; }
-.ns-a-lanes { display: grid; gap: 36px; padding: 0 10px; }
-.ns-a-lanes span { position: relative; display: grid; height: 30px; place-items: center; }
-.ns-a-lanes i { position: absolute; top: 50%; right: 0; left: 0; height: 4px; margin-top: -2px; border-radius: 4px; background: repeating-linear-gradient(90deg, #29b5e8 0 7px, transparent 7px 12px); background-size: 24px 100%; animation: igs-pipe-right .7s linear infinite; }
-.ns-a-lanes span + span i { background-image: repeating-linear-gradient(90deg, #ffb347 0 7px, transparent 7px 12px); }
-.ns-a-lanes b { position: relative; padding: 4px 10px; border-radius: 7px; background: #0a1a33; color: #fff; font-size: 12px; }
-.ns-a-acct { position: relative; display: grid; gap: 10px; padding: 46px 22px 22px; border: 2px dashed #8fd3f3; border-radius: 22px; background: #f2fbff; }
-.ns-a-tag { position: absolute; top: -15px; left: 20px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 99px; background: #fff; box-shadow: 0 6px 14px -8px rgba(10, 26, 51, .5); color: #0b7bb0; font-size: 13px; font-weight: 800; }
+/* A dark "control plane" panel: three numbered stages, live packets on the API and ODBC lanes. */
+.ns-arch-map { position: relative; display: grid; grid-template-columns: 210px 200px minmax(0, 1fr); align-items: stretch; overflow: hidden; padding: 38px 38px 40px; border: 1px solid rgba(120, 170, 230, .22); border-radius: 30px; background: radial-gradient(circle at 8% 15%, rgba(41, 181, 232, .28), transparent 38%), radial-gradient(circle at 95% 95%, rgba(255, 179, 71, .16), transparent 42%), linear-gradient(150deg, #0b1a45, #081333 55%, #060d26); box-shadow: 0 40px 80px -40px rgba(6, 13, 38, .7); color: #fff; }
+.ns-arch-map::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(140, 170, 255, .1) 1px, transparent 1.3px); background-size: 22px 22px; pointer-events: none; }
+.ns-a-col { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 16px; }
+.ns-a-card, .ns-a-frame { margin-block: auto; }
+.ns-a-lanes .ns-a-lane:first-of-type { margin-top: auto; }
+.ns-a-lanes .ns-a-lane:last-child { margin-bottom: auto; }
+.ns-a-step { align-self: flex-start; padding: 4px 10px; border: 1px solid rgba(95, 211, 255, .3); border-radius: 99px; background: rgba(41, 181, 232, .1); color: #8fdcff; font: 800 11px/1.4 ui-monospace, Consolas, monospace; font-style: normal; letter-spacing: .06em; text-transform: uppercase; }
+.ns-a-src .ns-a-step, .ns-a-lanes .ns-a-step { align-self: center; }
+
+/* 01 Source */
+.ns-a-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 26px 16px; border: 1px solid rgba(150, 190, 235, .25); border-radius: 22px; background: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03)); backdrop-filter: blur(6px); text-align: center; }
+.ns-a-logo { display: grid; width: 66px; height: 66px; place-items: center; border-radius: 18px; background: #fff; box-shadow: 0 0 0 6px rgba(41, 181, 232, .14), 0 0 34px rgba(41, 181, 232, .45); animation: ns-a-glow 3s ease-in-out infinite; }
+.ns-a-logo img { width: 38px; }
+.ns-a-card b { margin-top: 8px; font-size: 18px; }
+.ns-a-card small { color: #8fb0cc; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+@keyframes ns-a-glow { 50% { box-shadow: 0 0 0 10px rgba(41, 181, 232, .06), 0 0 48px rgba(41, 181, 232, .65); } }
+
+/* 02 Connect: both lanes run, each with a moving packet */
+.ns-a-lanes { align-items: stretch; padding: 0 14px; }
+.ns-a-lane { position: relative; display: grid; height: 34px; place-items: center; }
+.ns-a-lane i { position: absolute; top: 50%; right: 0; left: 0; height: 2px; margin-top: -1px; background: linear-gradient(90deg, rgba(41, 181, 232, .15), rgba(41, 181, 232, .8), rgba(41, 181, 232, .15)); }
+.ns-a-lane u { position: absolute; top: 50%; left: 0; width: 26px; height: 6px; margin-top: -3px; border-radius: 6px; background: linear-gradient(90deg, transparent, #5fd3ff); box-shadow: 0 0 12px #29b5e8; animation: ns-a-run 1.6s linear infinite; }
+.ns-a-lane.is-odbc i { background: linear-gradient(90deg, rgba(255, 179, 71, .15), rgba(255, 179, 71, .85), rgba(255, 179, 71, .15)); }
+.ns-a-lane.is-odbc u { background: linear-gradient(90deg, transparent, #ffc56b); box-shadow: 0 0 12px #ffb347; animation-delay: -.8s; }
+.ns-a-lane b { position: relative; padding: 6px 14px; border: 1px solid rgba(95, 211, 255, .55); border-radius: 10px; background: #0a1a3a; box-shadow: 0 0 18px rgba(41, 181, 232, .35); color: #bfeaff; font-size: 12.5px; letter-spacing: .06em; }
+.ns-a-lane.is-odbc b { border-color: rgba(255, 179, 71, .6); box-shadow: 0 0 18px rgba(255, 179, 71, .3); color: #ffd79a; }
+.ns-a-amp { align-self: center; display: grid; width: 26px; height: 26px; place-items: center; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; font-size: 13px; font-weight: 800; }
+@keyframes ns-a-run { from { left: -26px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } to { left: 100%; opacity: 0; } }
+
+/* 03 Snowflake account */
+.ns-a-frame { position: relative; display: grid; gap: 12px; margin-top: 14px; padding: 36px 24px 24px; border: 1px solid rgba(95, 211, 255, .35); border-radius: 24px; background: linear-gradient(160deg, rgba(41, 181, 232, .12), rgba(41, 181, 232, .03)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); }
+.ns-a-tag { position: absolute; top: -14px; left: 22px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 6px; border-radius: 99px; background: #fff; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .6); color: #0b7bb0; font-size: 13px; font-weight: 800; }
 .ns-a-tag img { width: 20px; }
-.ns-a-app { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border-radius: 14px; background: linear-gradient(110deg, #1a7fd0, #29b5e8); color: #fff; }
-.ns-a-app b { font-size: 16.5px; }
-.ns-a-app span { padding: 4px 9px; border-radius: 7px; background: rgba(255, 255, 255, .2); font-size: 12px; font-weight: 800; }
-.ns-a-down { justify-self: center; width: 4px; height: 22px; border-radius: 4px; background: repeating-linear-gradient(180deg, #29b5e8 0 5px, transparent 5px 9px); background-size: 100% 18px; animation: ps-down-ns .7s linear infinite; }
-@keyframes ps-down-ns { to { background-position: 0 18px; } }
-.ns-a-tables, .ns-a-bi { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.ns-a-tables span { padding: 8px 12px; border: 1px solid #c9e4f3; border-radius: 9px; background: #fff; color: #0a1a33; font: 700 12.5px/1.2 ui-monospace, Consolas, monospace; }
-.ns-a-bi span { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border-radius: 10px; background: #0a1a33; color: #fff; font-size: 13.5px; font-weight: 700; }
-.ns-a-bi svg { width: 16px; height: 16px; color: #ffb347; }
+.ns-a-app { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: 16px; background: linear-gradient(110deg, #1a7fd0, #29b5e8); box-shadow: 0 14px 30px -14px rgba(41, 181, 232, .9); }
+.ns-a-app b { flex: 1; font-size: 17px; }
+.ns-a-app-ico { display: grid; width: 36px; height: 36px; flex: none; place-items: center; border-radius: 10px; background: rgba(255, 255, 255, .2); }
+.ns-a-app-ico svg { width: 18px; height: 18px; }
+.ns-a-envs { display: flex; gap: 5px; }
+.ns-a-envs i { padding: 4px 9px; border-radius: 7px; background: rgba(255, 255, 255, .16); font-size: 11.5px; font-style: normal; font-weight: 800; }
+.ns-a-envs i.is-on { background: #2ed57d; color: #04331a; animation: igs-ping 2s ease-out infinite; }
+.ns-a-down { position: relative; justify-self: center; overflow: hidden; width: 2px; height: 26px; background: rgba(95, 211, 255, .3); }
+.ns-a-down u { position: absolute; top: 0; left: -2px; width: 6px; height: 12px; border-radius: 6px; background: #5fd3ff; box-shadow: 0 0 10px #29b5e8; animation: ns-a-drop 1.2s linear infinite; }
+@keyframes ns-a-drop { from { top: -12px; } to { top: 100%; } }
+.ns-a-tables { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ns-a-tables span { display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border: 1px solid rgba(150, 190, 235, .25); border-radius: 10px; background: rgba(255, 255, 255, .06); color: #dcefff; font: 700 12px/1.2 ui-monospace, Consolas, monospace; transition: border-color .3s ease, background .3s ease; }
+.ns-a-tables span:hover { border-color: rgba(95, 211, 255, .7); background: rgba(41, 181, 232, .14); }
+.ns-a-tables svg { width: 14px; height: 14px; flex: none; color: #5fd3ff; }
+.ns-a-bi { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ns-a-bi span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 10px; border: 1px solid rgba(255, 179, 71, .3); border-radius: 12px; background: rgba(255, 179, 71, .08); color: #fff; font-size: 14px; font-weight: 700; }
+.ns-a-bi svg { width: 17px; height: 17px; color: #ffb347; }
 
 /* Videos */
 .ns-videos { --a1: rgba(41, 181, 232, .25); --a2: rgba(243, 156, 18, .14); }
@@ -268,8 +296,18 @@ body.infometry-netsuite-snowflake-page #Content { padding: 0 !important; }
   .ns-fast-grid, .ns-set-grid, .ns-steps-grid, .ns-choose { grid-template-columns: minmax(0, 1fr); }
   .ns-steps-head { position: static; }
   .ns-gauges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ns-arch-map { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .ns-a-lanes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ns-arch-map { grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 28px 22px; }
+  .ns-a-src .ns-a-step, .ns-a-lanes .ns-a-step { align-self: flex-start; }
+  .ns-a-card { flex-direction: row; justify-content: center; gap: 14px; padding: 18px; }
+  .ns-a-card b { margin-top: 0; }
+  .ns-a-lanes { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 0; }
+  .ns-a-lanes .ns-a-step { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 760px) {
+  .ns-a-tables { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ns-a-bi { grid-template-columns: minmax(0, 1fr); }
+  .ns-a-app { flex-wrap: wrap; }
+  .ns-a-app b { flex-basis: calc(100% - 48px); }
 }
 @media (max-width: 760px) {
   .ns-vs-grid, .ns-vid-grid { grid-template-columns: minmax(0, 1fr); }

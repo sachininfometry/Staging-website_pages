@@ -295,7 +295,7 @@ $ns_logos = array(
 	<section class="x-sec x-soft ns-vs" aria-labelledby="ns-vs-title">
 		<div class="igs-shell">
 			<div class="igs-head" data-igs-reveal>
-				<span class="igs-kicker">API or ODBC</span>
+				<span class="igs-kicker">API and ODBC</span>
 				<h2 id="ns-vs-title">Two Powerful Connector Versions</h2>
 				<p>Infometry offers two types of connectors to meet your integration needs:</p>
 			</div>
@@ -395,19 +395,34 @@ $ns_logos = array(
 				<span class="igs-kicker">Architecture</span>
 				<h2 id="ns-arch-title">Architecture of INFOFISCUS Connector for NetSuite - Snowflake</h2>
 			</div>
-			<div class="ns-arch-map" data-igs-reveal aria-label="NetSuite data flows through the API or ODBC connector into the INFOFISCUS Native App inside the customer's Snowflake account, lands in tables and feeds analytics">
-				<div class="ns-a-src"><span><?php $pgi( $ns ); ?></span><b>NetSuite</b><small>ERP</small></div>
-				<div class="ns-a-lanes" aria-hidden="true">
-					<span><i></i><b class="x-mono">API</b></span>
-					<span><i></i><b class="x-mono">ODBC</b></span>
+			<div class="ns-arch-map" data-igs-reveal aria-label="NetSuite data flows through the API and ODBC connectors into the INFOFISCUS Native App inside the customer's Snowflake account, lands in tables and feeds analytics">
+				<div class="ns-a-col ns-a-src">
+					<em class="ns-a-step">01 · Source</em>
+					<div class="ns-a-card">
+						<span class="ns-a-logo"><?php $pgi( $ns ); ?></span>
+						<b>NetSuite</b><small>ERP</small>
+					</div>
 				</div>
-				<div class="ns-a-acct">
-					<small class="ns-a-tag"><?php $pgi( $sf ); ?>Your Snowflake account</small>
-					<div class="ns-a-app"><b>INFOFISCUS Native App</b><span>QA · DEV · PROD</span></div>
-					<i class="ns-a-down" aria-hidden="true"></i>
-					<div class="ns-a-tables"><span>NS_CUSTOMER</span><span>NS_SALES_ORDER</span><span>NS_INVOICE</span><span>NS_ITEM</span></div>
-					<i class="ns-a-down" aria-hidden="true"></i>
-					<div class="ns-a-bi"><span><svg><use href="#igs-chart"/></svg>BI &amp; dashboards</span><span><svg><use href="#igs-bolt"/></svg>AI/ML</span><span><svg><use href="#igs-layers"/></svg>Analytics layer</span></div>
+				<div class="ns-a-col ns-a-lanes" aria-hidden="true">
+					<em class="ns-a-step">02 · Connect</em>
+					<span class="ns-a-lane"><i><u></u></i><b class="x-mono">API</b></span>
+					<span class="ns-a-amp">&amp;</span>
+					<span class="ns-a-lane is-odbc"><i><u></u></i><b class="x-mono">ODBC</b></span>
+				</div>
+				<div class="ns-a-col ns-a-acct">
+					<em class="ns-a-step">03 · Your Snowflake account</em>
+					<div class="ns-a-frame">
+						<small class="ns-a-tag"><?php $pgi( $sf ); ?>Snowflake</small>
+						<div class="ns-a-app">
+							<span class="ns-a-app-ico"><svg><use href="#igs-layers"/></svg></span>
+							<b>INFOFISCUS Native App</b>
+							<span class="ns-a-envs" aria-hidden="true"><i>QA</i><i>DEV</i><i class="is-on">PROD</i></span>
+						</div>
+						<i class="ns-a-down" aria-hidden="true"><u></u></i>
+						<div class="ns-a-tables"><span><svg><use href="#igs-db"/></svg>NS_CUSTOMER</span><span><svg><use href="#igs-db"/></svg>NS_SALES_ORDER</span><span><svg><use href="#igs-db"/></svg>NS_INVOICE</span><span><svg><use href="#igs-db"/></svg>NS_ITEM</span></div>
+						<i class="ns-a-down" aria-hidden="true"><u></u></i>
+						<div class="ns-a-bi"><span><svg><use href="#igs-chart"/></svg>BI &amp; dashboards</span><span><svg><use href="#igs-bolt"/></svg>AI/ML</span><span><svg><use href="#igs-layers"/></svg>Analytics layer</span></div>
+					</div>
 				</div>
 			</div>
 		</div>

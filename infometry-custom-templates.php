@@ -35,6 +35,8 @@ function infometry_ct_product_pages() {
 		'marketo-to-snowflake-connector'  => array( 'template' => 'templates/page-marketo-snowflake-connector.php', 'css' => 'marketo-snowflake-connector', 'body' => 'infometry-marketo-snowflake-page', 'label' => 'Marketo to Snowflake Connector Product' ),
 		'sales-analytics-native-app'      => array( 'template' => 'templates/page-sales-analytics-native-app.php', 'css' => 'sales-analytics-native-app', 'body' => 'infometry-sales-analytics-page', 'label' => 'Sales Analytics Native App Product' ),
 		'finance-analytics-native-app'    => array( 'template' => 'templates/page-finance-analytics-native-app.php', 'css' => 'finance-analytics-native-app', 'body' => 'infometry-finance-analytics-page', 'label' => 'Finance Analytics Native App Product' ),
+		'hubspot-connector'               => array( 'template' => 'templates/page-hubspot-connector.php', 'css' => 'global-connectors', 'body' => 'infometry-hubspot-page', 'label' => 'HubSpot Connector Product' ),
+		'adaptive-insight-connector'      => array( 'template' => 'templates/page-adaptive-insight-connector.php', 'css' => 'global-connectors', 'body' => 'infometry-adaptive-insights-page', 'label' => 'Adaptive Insights Connector Product' ),
 	);
 }
 define( 'INFOMETRY_CT_SNOWFLAKE_NATIVE_APPS_TEMPLATE', 'templates/page-snowflake-native-apps.php' );
